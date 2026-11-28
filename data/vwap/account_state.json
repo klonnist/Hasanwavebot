@@ -1,5 +1,5 @@
 {
-  "balance": 21836.76793842425,
+  "balance": 21824.814983472974,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -45766,6 +45766,54 @@
       "open_time": "2026-11-28T15:16:08+00:00",
       "close_time": "2026-11-28T15:46:11+00:00",
       "balance_after": 21836.7679
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "BUY",
+      "entry": 59365.9,
+      "exit": 59302.56560604085,
+      "tp": 59975.56496230958,
+      "initial_sl": 59302.56560604085,
+      "result": "SL",
+      "pnl": -5.3342,
+      "final_leg_pnl": -5.3342,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-11-28T15:46:09+00:00",
+      "close_time": "2026-11-28T16:01:30+00:00",
+      "balance_after": 21831.4337
+    },
+    {
+      "symbol": "LINK/USDT:USDT",
+      "side": "BUY",
+      "entry": 9.135,
+      "exit": 9.122907608134232,
+      "tp": 9.189887172801562,
+      "initial_sl": 9.122907608134232,
+      "result": "SL",
+      "pnl": -6.6187,
+      "final_leg_pnl": -6.6187,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-11-28T15:46:12+00:00",
+      "close_time": "2026-11-28T16:01:31+00:00",
+      "balance_after": 21824.815
     }
   ],
   "open_positions": {
@@ -45774,7 +45822,7 @@
       "side": "BUY",
       "entry": 0.4242,
       "tp": 0.44121869385008683,
-      "sl": 0.4197129646271043,
+      "sl": 0.4242,
       "risk_amount": 52.888205715414216,
       "size": 11786.892975011786,
       "param_key": [
@@ -45788,73 +45836,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-11-28T14:16:08+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.4271,
-      "unrealized_pnl": 34.182,
-      "unrealized_r": 0.646,
+      "last_price": 0.4277,
+      "unrealized_pnl": 41.2541,
+      "unrealized_r": 0.78,
       "initial_sl": 0.4197129646271043,
       "initial_risk_amount": 52.888205715414216,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-11-28T15:46:14+00:00"
-    },
-    "BTC/USDT:USDT": {
-      "symbol": "BTC/USDT:USDT",
-      "side": "BUY",
-      "entry": 59365.9,
-      "tp": 59975.56496230958,
-      "sl": 59302.56560604085,
-      "risk_amount": 5.334240191688366,
-      "size": 0.08422343466535502,
-      "param_key": [
-        1.5,
-        1.0,
-        0.5
-      ],
-      "open_time": "2026-11-28T15:46:09+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-11-28T15:46:09+00:00",
-      "funding_paid": 0.0,
-      "last_price": 59365.9,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 59302.56560604085,
-      "initial_risk_amount": 5.334240191688366,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
-    },
-    "LINK/USDT:USDT": {
-      "symbol": "LINK/USDT:USDT",
-      "side": "BUY",
-      "entry": 9.135,
-      "tp": 9.189887172801562,
-      "sl": 9.122907608134232,
-      "risk_amount": 6.618714759588059,
-      "size": 547.3453749315819,
-      "param_key": [
-        1.5,
-        1.0,
-        0.5
-      ],
-      "open_time": "2026-11-28T15:46:12+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-11-28T15:46:12+00:00",
-      "funding_paid": 0.0,
-      "last_price": 9.135,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 9.122907608134232,
-      "initial_risk_amount": 6.618714759588059,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "last_check_time": "2026-11-28T16:01:33+00:00"
     }
   }
 }
