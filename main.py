@@ -302,6 +302,10 @@ def try_close_position(exchange, symbol, learner: Learner, account: PaperAccount
     # sirayla isle. GitHub'in zamanlanmis calismalari saatlerce gecikebildigi icin yalniz son 20 dakikaya
     # bakmak, aradaki TP/stop dokunuslarini hic gormuyordu (ve bot sonunda fiyat cok uzaktayken kapatiyordu).
     # Giris aninda hala oluşmakta olan mum atlanir (giristen ONCEKI fiyat hareketi stopu tetiklememeli).
+    # resume_ms: 1dk mumlar bu andan itibaren islenir (acilis/son kontrolden sonraki ilk TAM dakika; asagidaki
+    # bosluk telafisi ilerledikce o da ilerler -- ayni fiyat hareketi, sonradan tasinan stopla tekrar islenmesin).
+    resume_dt = datetime.fromisoformat(pos0.last_check_time or pos0.open_time)
+    resume_ms = (int(resume_dt.timestamp() * 1000) // 60_000 + 1) * 60_000
     try:
         since_dt = datetime.fromisoformat(pos0.last_check_time or pos0.open_time)
         gap_s = (datetime.now(timezone.utc) - since_dt).total_seconds()
@@ -330,13 +334,17 @@ def try_close_position(exchange, symbol, learner: Learner, account: PaperAccount
                             _handle_close_event(rr, symbol, strategy, learner, account, notify)
                 finally:
                     account.now_fn = real_now
+                resume_ms = max(resume_ms, int(row.timestamp.timestamp() * 1000) + step_ms)
             if not account.has_open_position(symbol):
                 return
     except Exception as e:
         log(f"{symbol}: gecmis mumlar telafi edilemedi (sadece son mumlara bakilacak): {e}")
 
     try:
-        candles = fetch_ohlcv(exchange, symbol, "1m", limit=20)
+        candles = fetch_ohlcv(exchange, symbol, "1m", limit=30)
+        # Son N dakikanin tamami degil: yalniz henuz islenmemis mumlar. Aksi halde 15 dk'da bir calisirken
+        # giristen ONCEKI fiyat hareketi yeni pozisyonu stopa/hedefe dusuruyordu.
+        candles = candles[candles["timestamp"] >= datetime.fromtimestamp(resume_ms / 1000, timezone.utc)]
     except Exception as e:
         log(f"{symbol}: 1dk mum verisi alinamadi, sadece anlik fiyat kontrol edilecek: {e}")
         candles = None
