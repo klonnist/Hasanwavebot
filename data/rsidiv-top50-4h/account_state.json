@@ -2,5 +2,36 @@
   "balance": 10000.0,
   "starting_balance": 10000.0,
   "history": [],
-  "open_positions": {}
+  "open_positions": {
+    "NES/USDT:USDT": {
+      "symbol": "NES/USDT:USDT",
+      "side": "SELL",
+      "entry": 0.291,
+      "tp": 0.1012061888735587,
+      "sl": 0.35426460370881374,
+      "risk_amount": 100.0,
+      "size": 1580.6627108622577,
+      "param_key": [
+        3.0,
+        1.5,
+        0.5
+      ],
+      "open_time": "2026-11-29T20:03:19+00:00",
+      "leverage": 100.0,
+      "notional": 459.97284886091694,
+      "margin": 4.59972848860917,
+      "last_funding_time": "2026-11-29T20:03:19+00:00",
+      "funding_paid": 0.0,
+      "last_price": 0.291,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 0.35426460370881374,
+      "initial_risk_amount": 100.0,
+      "breakeven_done": false,
+      "partial_tp_done": false,
+      "partial_pnl_realized": 0.0,
+      "last_check_time": "",
+      "signal_id": "NES/USDT:USDT|1795968000000"
+    }
+  }
 }
