@@ -66,6 +66,9 @@
   .chip span { display: inline-block; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--panel-border); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
   .chip input:checked + span { color: var(--text); border-color: var(--accent); background: rgba(88,166,255,.15); }
   .chip input:focus-visible + span { outline: 2px solid var(--accent); }
+  .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--bg); border: 1px solid var(--panel-border); border-radius: 9px; }
+  .seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #0b0f14; }
   .check { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--text); margin-right: 16px; }
   button {
     background: var(--panel); border: 1px solid var(--panel-border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;
@@ -91,15 +94,20 @@
 <h1>RSI Uyumsuzluk — Sanal Hesap</h1>
 <div class="sub">
   <a href="https://klonnist.github.io/rsi-divergence-signals/" target="_blank" rel="noopener">RSI Uyumsuzluk Radarı</a>
-  stratejisi Hasanwavebot'ta ayrı bir 10.000 USDT sanal hesapla işlem alır · 4H · <span id="coin-count">18</span> coin (OKX USDT vadeli) ·
-  sabit risk 1R = 100 USDT · çıkış: 1,5R'de yarısı + stop girişe, kalan 3R · bot her 15 dakikada çalışır.
+  stratejisi Hasanwavebot'ta iki ayrı 10.000 USDT sanal hesapla işlem alır: <b>18 coin</b> ve <b>Top50 (hacim)</b> · 4H ·
+  OKX USDT vadeli · sabit risk 1R = 100 USDT · çıkış: 1,5R'de yarısı + stop girişe, kalan 3R · bot her 15 dakikada çalışır.
 </div>
 
 <section class="section">
   <div class="section-head">
     <h2>Canlı sanal hesap</h2>
+    <div class="seg" id="live-uni" role="group" aria-label="Hesap">
+      <button type="button" data-v="fixed" aria-pressed="true">18 coin</button>
+      <button type="button" data-v="top50" aria-pressed="false">Top50 (hacim)</button>
+    </div>
     <span class="muted small" id="live-status">Yükleniyor…</span>
   </div>
+  <div class="muted small" id="live-desc" style="margin:-4px 0 10px"></div>
   <div class="cards" id="live-cards"></div>
   <h3 class="small muted" style="margin:6px 0">AÇIK POZİSYONLAR</h3>
   <div class="table-wrap"><table>
@@ -125,6 +133,15 @@
     taker ücreti olan %0,05'i girebilirsiniz. Funding (fonlama) ücreti modellenmez.
   </div>
   <form id="sim-form" novalidate>
+    <div class="actions" style="margin-bottom:10px">
+      <div class="seg" id="sim-uni" role="group" aria-label="Coin evreni">
+        <button type="button" data-v="fixed" aria-pressed="true">18 coin</button>
+        <button type="button" data-v="top50" aria-pressed="false">Top50 (hacim)</button>
+      </div>
+      <button type="button" id="sim-all">Tümünü seç</button>
+      <button type="button" id="sim-none">Temizle</button>
+    </div>
+    <div class="muted small" id="sim-uni-note" style="margin-bottom:8px"></div>
     <div class="chips" id="sim-coins"></div>
     <div class="grid">
       <label class="f">Başlangıç (UTC)<input type="date" id="sim-start" required></label>
@@ -178,6 +195,6 @@
 <script src="rsi/signals.js?v=1" defer></script>
 <script src="rsi/backtest.js?v=1" defer></script>
 <script src="rsi/okx.js?v=1" defer></script>
-<script src="rsi/page.js?v=2" defer></script>
+<script src="rsi/page.js?v=3" defer></script>
 </body>
 </html>

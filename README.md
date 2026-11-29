@@ -302,7 +302,11 @@ Ekranda canlı hesap (bakiye, toplam R, açık pozisyonlar, işlem geçmişi) ve
   RSI tepesi pivotun ±2 mumundan, SL = swing ∓ 0,5×ATR. Yalnızca **son kapanan 4H mumda onaylanan**
   taze sinyalde, anlık fiyattan girilir; aynı sinyale iki kez girilmez (`signal_id`).
   Eşdeğerlik `tests/test_rsi_div.py` ile gerçek OKX mumları üzerinde JS çıktısına karşı test edilir.
-- **Hesap:** sabit risk 1R = 100 USDT, 18 coin (OKX USDT vadeli), en çok 10 açık / aynı yönde 6 / toplam risk %11.
+- **Hesap:** sabit risk 1R = 100 USDT, OKX USDT vadeli, en çok 10 açık / aynı yönde 6 / toplam risk %11.
+  İki profil, iki ayrı 10.000 USDT hesap: **`rsidiv-4h`** (sitenin sabit 18 coini) ve **`rsidiv-top50-4h`**
+  (24s hacme göre ilk 50 kripto; r50 profilleriyle aynı `data/universe_top50.json`, günlük yenilenir).
+  Ekranda ikisi arasında geçiş yapılır; simülasyon da iki evreni de çalıştırabilir (Top50'de bugünün
+  listesi geçmişe uygulanır — hayatta kalma yanlılığı).
 - **Çıkış (sitenin kuralı):** 1,5R'de yarısı kapanır ve stop girişe çekilir (`--after-partial-stop entry`),
   kalan 3R hedefte; iz süren stop yok (`--no-trail`), ayrı başa baş adımı yok (`--breakeven-r 99`).
   Bu iki bayrağın varsayılanları eski davranıştır; diğer profiller değişmez (wave/vwap backtest'i

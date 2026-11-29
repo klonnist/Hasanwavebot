@@ -1,6 +1,7 @@
 /**
  * rsi.html — RSI Uyumsuzluk ekranı.
- *  1) Canlı sanal hesap: botun data/rsidiv-4h/account_state.json dosyası (60 sn'de bir yenilenir)
+ *  1) Canlı sanal hesap: botun data/<profil>/account_state.json dosyası (60 sn'de bir yenilenir);
+ *     iki profil: rsidiv-4h (sabit 18 coin) ve rsidiv-top50-4h (hacme göre ilk 50 kripto)
  *  2) Al-sat simülasyonu: aynı strateji + aynı hesap kuralları ile geçmiş 4H mumları üzerinde
  */
 (function () {
@@ -10,7 +11,25 @@
   const OKX = window.OKX;
   const Backtest = window.Backtest;
   const RAW = 'https://raw.githubusercontent.com/klonnist/Hasanwavebot/main/data';
-  const PROFILE = 'rsidiv-4h';
+  // İki evren: sabit 18 coin ve botun Top50 listesi (data/universe_top50.json, r50 profilleriyle ortak)
+  const UNIVERSES = {
+    fixed: { profile: 'rsidiv-4h', label: '18 coin' },
+    top50: { profile: 'rsidiv-top50-4h', label: 'Top50 (hacim)' },
+  };
+  let liveUni = 'fixed';
+  try {
+    if (localStorage.getItem('rsi-live-uni') === 'top50') liveUni = 'top50';
+  } catch (_) { /* depolama kapalı */ }
+  let top50 = null; // ['BTC', 'ETH', ...]
+  async function loadTop50() {
+    if (top50) return top50;
+    const res = await fetch(`${RAW}/universe_top50.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Top50 listesi alınamadı (HTTP ' + res.status + ')');
+    const d = await res.json();
+    top50 = (d.symbols || []).map((x) => String(x).split('/')[0]);
+    top50.updatedAt = d.updated_at;
+    return top50;
+  }
   const TF = CONFIG.TIMEFRAMES[0];
   const DAY = 86400000;
   const $ = (id) => document.getElementById(id);
@@ -38,7 +57,9 @@
   function priceFmt(v) {
     if (!isNum(v)) return '—';
     const a = Math.abs(v);
-    return fmt(v, a >= 1000 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : a >= 0.1 ? 4 : 5);
+    if (a === 0) return fmt(0, 2);
+    // küçük fiyatlı coinler (PEPE vb.) için 4 anlamlı basamak
+    return fmt(v, a >= 1000 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : Math.min(10, 3 - Math.floor(Math.log10(a))));
   }
   const DT = new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
   const fmtTime = (t) => {
@@ -68,7 +89,9 @@
   // ================================================================== CANLI HESAP
   async function loadLive() {
     try {
-      const res = await fetch(`${RAW}/${PROFILE}/account_state.json?t=${Date.now()}`, { cache: 'no-store' });
+      const uni = liveUni;
+      const res = await fetch(`${RAW}/${UNIVERSES[uni].profile}/account_state.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (uni !== liveUni) return; // bu arada seçim değişti
       if (res.status === 404) {
         $('live-status').textContent = 'Profil henüz ilk taramasını yapmadı (bot 15 dakikada bir çalışır).';
         renderLive({ balance: 10000, starting_balance: 10000, history: [], open_positions: {} });
@@ -151,11 +174,41 @@
     return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
   };
 
-  function initForm() {
-    $('coin-count').textContent = String(CONFIG.COINS.length);
+  function setSeg(id, value) {
+    $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === value)));
+  }
+
+  let simUni = 'fixed';
+  async function setSimUniverse(uni) {
+    simUni = uni;
+    setSeg('sim-uni', uni);
+    let coins = CONFIG.COINS;
+    $('sim-uni-note').textContent = '';
+    if (uni === 'top50') {
+      try {
+        coins = await loadTop50();
+        $('sim-uni-note').textContent =
+          'Botun güncel Top50 listesi (' + fmtTime(coins.updatedAt) + '). Dikkat: bugünün hacim liderleri geçmişe uygulanır; ' +
+          'geçmişte listede olmayan coinler de test edilir. Yeni listelenen coinlerde veri listeleme tarihinden başlar.';
+      } catch (err) {
+        $('sim-error').textContent = err.message;
+        return setSimUniverse('fixed');
+      }
+    }
     $('sim-coins').replaceChildren(
-      ...CONFIG.COINS.map((c) => h('label', { class: 'chip' }, h('input', { type: 'checkbox', value: c, checked: true }), h('span', null, c)))
+      ...coins.map((c) => h('label', { class: 'chip' }, h('input', { type: 'checkbox', value: c, checked: true }), h('span', null, c)))
     );
+    estimate();
+  }
+
+  function initForm() {
+    $('sim-uni').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]');
+      if (b && !running) setSimUniverse(b.dataset.v);
+    });
+    $('sim-all').addEventListener('click', () => { $('sim-coins').querySelectorAll('input').forEach((x) => (x.checked = true)); estimate(); });
+    $('sim-none').addEventListener('click', () => { $('sim-coins').querySelectorAll('input').forEach((x) => (x.checked = false)); estimate(); });
+    setSimUniverse('fixed');
     $('sim-start').value = isoDate(Date.now() - 365 * DAY);
     $('sim-end').value = isoDate(Date.now());
     $('sim-capital').value = CONFIG.BOT.initialCapital;
@@ -374,13 +427,28 @@
   }
 
   // ------------------------------------------------------------------ başlat
+  function setLiveUniverse(uni) {
+    liveUni = uni;
+    try { localStorage.setItem('rsi-live-uni', uni); } catch (_) { /* yok say */ }
+    setSeg('live-uni', uni);
+    $('live-desc').textContent = uni === 'top50'
+      ? 'Evren: OKX’te 24 saatlik hacme göre ilk 50 kripto vadeli (r50 profilleriyle aynı liste, günlük yenilenir).'
+      : 'Evren: RSI Uyumsuzluk Radarı’ndaki sabit ' + CONFIG.COINS.length + ' coin (OKX USDT vadeli).';
+    $('live-status').textContent = 'Yükleniyor…';
+    loadLive();
+  }
+
   function boot() {
     OKX.setSource('direct');
     initForm();
+    $('live-uni').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]');
+      if (b) setLiveUniverse(b.dataset.v);
+    });
+    setLiveUniverse(liveUni);
     $('sim-form').addEventListener('submit', run);
     $('sim-cancel').addEventListener('click', () => running && running.abort());
     $('sim-csv').addEventListener('click', downloadCsv);
-    loadLive();
     setInterval(() => {
       if (!document.hidden) loadLive();
     }, 60000);

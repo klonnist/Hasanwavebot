@@ -76,6 +76,11 @@ jobs:
         continue-on-error: true
         run: python main.py --strategy rsidiv --timeframe 4h --symbols BTC/USDT,ETH/USDT,XRP/USDT,AVAX/USDT,SOL/USDT,BNB/USDT,DOGE/USDT,ADA/USDT,LINK/USDT,DOT/USDT,LTC/USDT,TRX/USDT,NEAR/USDT,SUI/USDT,CRV/USDT,AAVE/USDT,ATOM/USDT,WLD/USDT --risk-per-trade 100 --leverage 100 --max-open 10 --max-portfolio-risk-pct 11 --max-same-direction 6 --breakeven-r 99 --partial-tp-r 1.5 --partial-tp-fraction 0.5 --after-partial-stop entry --no-trail --data-dir ./data/rsidiv-4h --once
 
+      # Ayni RSI kurallari, evren: OKX'te 24s hacme gore ilk 50 kripto vadeli (r50 profilleriyle ayni liste, gunluk yenilenir).
+      - name: Scan rsidiv-top50-4h (RSI uyumsuzlugu, 4h, Top50 kripto, sabit risk 1R=100 USDT)
+        continue-on-error: true
+        run: python main.py --strategy rsidiv --timeframe 4h --top-n 50 --universe-file ./data/universe_top50.json --risk-per-trade 100 --leverage 100 --max-open 10 --max-portfolio-risk-pct 11 --max-same-direction 6 --breakeven-r 99 --partial-tp-r 1.5 --partial-tp-fraction 0.5 --after-partial-stop entry --no-trail --data-dir ./data/rsidiv-top50-4h --once
+
       - name: Commit updated state
         run: |
           git config user.name "github-actions[bot]"
