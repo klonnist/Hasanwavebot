@@ -290,6 +290,27 @@ kâr/zarar işaretine göre (sadece TP/SL etiketine göre değil) hesaplanır.
 Kısmi kâr alma anları, işlem geçmişinde ayrı "KISMİ AL" satırı olarak
 görünür (istatistiklere dahil edilmez, tamamlanmış bir işlem sayılmaz).
 
+## RSI Uyumsuzluk profili (`rsidiv-4h`) — ayrı ekran
+
+[RSI Uyumsuzluk Radarı](https://klonnist.github.io/rsi-divergence-signals/) stratejisi burada kendi
+10.000 USDT sanal hesabıyla çalışır. Panel ekranı: **`docs/rsi.html`** (ana panelin üstündeki bağlantı).
+Ekranda canlı hesap (bakiye, toplam R, açık pozisyonlar, işlem geçmişi) ve tarayıcıda çalışan bir
+**al-sat simülasyonu** (aynı strateji, aynı hesap kuralları, seçilen tarih aralığında) vardır.
+
+- **Sinyal (`rsi_div_detector.py`):** sitenin JS kodunun birebir portu — RSI(14) Wilder, pivot 5/5,
+  ardışık iki pivot 5–60 mum, BUY: fiyat düşük dip + RSI yüksek dip (RSI2 < 40), SELL: tersi (RSI2 > 60),
+  RSI tepesi pivotun ±2 mumundan, SL = swing ∓ 0,5×ATR. Yalnızca **son kapanan 4H mumda onaylanan**
+  taze sinyalde, anlık fiyattan girilir; aynı sinyale iki kez girilmez (`signal_id`).
+  Eşdeğerlik `tests/test_rsi_div.py` ile gerçek OKX mumları üzerinde JS çıktısına karşı test edilir.
+- **Hesap:** sabit risk 1R = 100 USDT, 18 coin (OKX USDT vadeli), en çok 10 açık / aynı yönde 6 / toplam risk %11.
+- **Çıkış (sitenin kuralı):** 1,5R'de yarısı kapanır ve stop girişe çekilir (`--after-partial-stop entry`),
+  kalan 3R hedefte; iz süren stop yok (`--no-trail`), ayrı başa baş adımı yok (`--breakeven-r 99`).
+  Bu iki bayrağın varsayılanları eski davranıştır; diğer profiller değişmez (wave/vwap backtest'i
+  eski ve yeni kodla byte byte aynı çıktı verdi).
+- Simülasyon motoru `docs/rsi/` altındaki dosyalardır (sitenin `js/` klasöründen değiştirilmeden
+  kopyalanır). Kural değişecekse önce sitede değiştirip buraya yeniden kopyalayın, Python portunu da güncelleyin.
+- Canlı hesapta komisyon kesilmez (diğer profiller gibi); simülasyonda komisyon girilebilir.
+
 ## ⚠️ Uyarı (Disclaimer)
 
 - **Bu ajan gerçek para kullanmaz, hiçbir gerçek emir göndermez.** Tamamen

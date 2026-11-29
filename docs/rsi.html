@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSI Uyumsuzluk — Hasanwavebot</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f14;
+    --panel: #121821;
+    --panel-border: #212a37;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --green: #3fb950;
+    --red: #f85149;
+    --amber: #d29922;
+    --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 24px; font-size: 14px;
+  }
+  a { color: var(--accent); }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 0; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; line-height: 1.5; }
+  .nav { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .nav a {
+    background: var(--panel); border: 1px solid var(--panel-border); color: var(--text);
+    padding: 8px 16px; border-radius: 8px; font-size: 13px; text-decoration: none;
+  }
+  .nav a.active { background: var(--accent); border-color: var(--accent); color: #0b0f14; font-weight: 600; }
+  .section { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .card { background: var(--bg); border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+  .card .k { color: var(--muted); font-size: 11.5px; }
+  .card .v { font-size: 19px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .s { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; padding: 8px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--panel-border); }
+  .tag.buy { color: var(--green); border-color: rgba(63,185,80,.5); }
+  .tag.sell { color: var(--red); border-color: rgba(248,81,73,.5); }
+  .tag.part { color: var(--amber); border-color: rgba(210,153,34,.5); }
+  .empty { color: var(--muted); padding: 14px 4px; }
+  .note { border-left: 3px solid var(--amber); padding: 8px 12px; background: rgba(210,153,34,.08); border-radius: 6px; color: var(--text); font-size: 12.5px; line-height: 1.55; margin-bottom: 14px; }
+  form .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  label.f { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+  input[type=number], input[type=date] {
+    background: var(--bg); color: var(--text); border: 1px solid var(--panel-border); border-radius: 6px; padding: 7px 9px; font-size: 13px; width: 100%;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { display: inline-block; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--panel-border); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .chip input:checked + span { color: var(--text); border-color: var(--accent); background: rgba(88,166,255,.15); }
+  .chip input:focus-visible + span { outline: 2px solid var(--accent); }
+  .check { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--text); margin-right: 16px; }
+  button {
+    background: var(--panel); border: 1px solid var(--panel-border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #0b0f14; font-weight: 700; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .bar { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #sim-chart { height: 300px; border: 1px solid var(--panel-border); border-radius: 8px; margin-bottom: 14px; }
+  .error { color: var(--red); font-size: 12.5px; }
+  .footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 10px; }
+  @media (max-width: 600px) { body { padding: 14px; } .card .v { font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="index.html">← Elliott Wave paneli</a>
+  <a href="rsi.html" class="active">RSI Uyumsuzluk</a>
+</div>
+
+<h1>RSI Uyumsuzluk — Sanal Hesap</h1>
+<div class="sub">
+  <a href="https://klonnist.github.io/rsi-divergence-signals/" target="_blank" rel="noopener">RSI Uyumsuzluk Radarı</a>
+  stratejisi Hasanwavebot'ta ayrı bir 10.000 USDT sanal hesapla işlem alır · 4H · <span id="coin-count">18</span> coin (OKX USDT vadeli) ·
+  sabit risk 1R = 100 USDT · çıkış: 1,5R'de yarısı + stop girişe, kalan 3R · bot her 15 dakikada çalışır.
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Canlı sanal hesap</h2>
+    <span class="muted small" id="live-status">Yükleniyor…</span>
+  </div>
+  <div class="cards" id="live-cards"></div>
+  <h3 class="small muted" style="margin:6px 0">AÇIK POZİSYONLAR</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Coin</th><th>Yön</th><th>Sinyal</th><th>Açılış</th><th class="num">Giriş</th><th class="num">Stop</th><th class="num">Hedef (3R)</th><th class="num">Anlık fiyat</th><th class="num">Anlık K/Z</th><th>Durum</th></tr></thead>
+    <tbody id="live-open"></tbody>
+  </table></div>
+  <h3 class="small muted" style="margin:16px 0 6px">İŞLEM GEÇMİŞİ</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Kapanış</th><th>Coin</th><th>Yön</th><th class="num">Giriş</th><th class="num">Çıkış</th><th>Sonuç</th><th class="num">K/Z (USDT)</th><th class="num">R</th><th class="num">Bakiye</th></tr></thead>
+    <tbody id="live-history"></tbody>
+  </table></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Al-sat simülasyonu</h2>
+    <span class="muted small">Bot aynı kurallarla geçmişte çalışsaydı ne olurdu?</span>
+  </div>
+  <div class="note">
+    Simülasyon botla aynı strateji kodunu, aynı hesabı (10.000 USDT, 1R = 100 USDT) ve aynı limitleri kullanır.
+    Giriş, onay mumundan sonraki 4H mumun açılışıdır; aynı mumda hem stop hem hedef görülürse stop sayılır.
+    <b>Canlı bot komisyon kesmez</b>, bu yüzden komisyon varsayılan olarak 0'dır. Gerçekçi bir tahmin için OKX vadeli
+    taker ücreti olan %0,05'i girebilirsiniz. Funding (fonlama) ücreti modellenmez.
+  </div>
+  <form id="sim-form" novalidate>
+    <div class="chips" id="sim-coins"></div>
+    <div class="grid">
+      <label class="f">Başlangıç (UTC)<input type="date" id="sim-start" required></label>
+      <label class="f">Bitiş (UTC)<input type="date" id="sim-end" required></label>
+      <label class="f">Başlangıç bakiyesi (USDT)<input type="number" id="sim-capital" min="1" step="any"></label>
+      <label class="f">İşlem başına risk, 1R (USDT)<input type="number" id="sim-risk" min="1" step="any"></label>
+      <label class="f">Komisyon (%, her alım/satım)<input type="number" id="sim-comm" min="0" max="1" step="0.01"></label>
+    </div>
+    <div style="margin-bottom:12px">
+      <label class="check"><input type="checkbox" id="sim-limits" checked> Bot limitleri (en çok 10 açık · aynı yönde 6 · toplam risk %11)</label>
+    </div>
+    <div class="actions">
+      <button class="primary" type="submit" id="sim-run">▶ Simülasyonu çalıştır</button>
+      <button type="button" id="sim-cancel" disabled>İptal</button>
+      <span class="muted small" id="sim-estimate"></span>
+    </div>
+    <div class="error" id="sim-error"></div>
+    <div id="sim-progress" hidden>
+      <div class="bar"><span id="sim-bar"></span></div>
+      <div class="muted small" id="sim-progress-text" style="margin-top:6px"></div>
+    </div>
+  </form>
+
+  <div id="sim-results" hidden style="margin-top:16px">
+    <div class="cards" id="sim-cards"></div>
+    <div id="sim-chart"></div>
+    <h3 class="small muted" style="margin:6px 0">COİN BAZINDA</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Coin</th><th class="num">İşlem</th><th class="num">Kazanma</th><th class="num">K/Z (USDT)</th><th class="num">Toplam R</th></tr></thead>
+      <tbody id="sim-coins-table"></tbody>
+    </table></div>
+    <div class="section-head" style="margin:16px 0 6px">
+      <h3 class="small muted" style="margin:0">İŞLEMLER (yeniden eskiye)</h3>
+      <button type="button" id="sim-csv">⬇ CSV indir</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Coin</th><th>Yön</th><th>Giriş</th><th class="num">Giriş fiyatı</th><th class="num">Stop</th><th class="num">Hedef</th><th>Çıkış</th><th class="num">Ort. çıkış</th><th>Sonuç</th><th class="num">K/Z (USDT)</th><th class="num">R</th><th class="num">Bakiye</th></tr></thead>
+      <tbody id="sim-trades"></tbody>
+    </table></div>
+    <div class="muted small" id="sim-trades-foot" style="margin-top:6px"></div>
+  </div>
+</section>
+
+<div class="footer">⚠ Sanal hesap ve simülasyon yatırım tavsiyesi değildir. Bu strateji geçmiş testlerde eksi beklentili çıktı; bot onu canlı ölçmek için çalışıyor.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js"
+        integrity="sha384-KkYqTZlM13Zya6fVUF3IGCBOQ1ehFeJVVgxaVvD/0MebineF9EI8Jkd3NnWNChqN" crossorigin="anonymous" defer></script>
+<script src="rsi/config.js?v=1" defer></script>
+<script src="rsi/indicators.js?v=1" defer></script>
+<script src="rsi/divergence.js?v=1" defer></script>
+<script src="rsi/signals.js?v=1" defer></script>
+<script src="rsi/backtest.js?v=1" defer></script>
+<script src="rsi/okx.js?v=1" defer></script>
+<script src="rsi/page.js?v=1" defer></script>
+</body>
+</html>
