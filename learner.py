@@ -21,6 +21,7 @@ from typing import List
 
 from wave_detector import WaveParams
 from vwap_detector import VwapParams
+from rsi_div_detector import RsiDivParams
 
 # Denenecek parametre kombinasyonlari (grid).
 # WAVE_DEVIATIONS artik ATR carpanidir (mutlak yuzde degil) -- bkz. wave_detector.atr_pct
@@ -58,15 +59,22 @@ def build_vwap_grid() -> List[VwapParams]:
             for band in VWAP_BAND_MULTS for tp in VWAP_TP_MULTS]
 
 
+def build_rsidiv_grid() -> List[RsiDivParams]:
+    # RSI uyumsuzlugu sitenin sabit kurallariyla calisir (TP1 1.5R, TP2 3R, SL 0.5 ATR):
+    # tek bir kombinasyon -- ogrenen ajan burada sadece istatistik tutar.
+    return [RsiDivParams()]
+
+
+GRID_BUILDERS = {"wave": build_wave_grid, "vwap": build_vwap_grid, "rsidiv": build_rsidiv_grid}
+FIRST_COL = {"wave": "atr_x", "vwap": "band_x", "rsidiv": "tp2_R"}
+
+
 class Learner:
     def __init__(self, state_path: str, epsilon: float = 0.25, strategy: str = "wave"):
         self.state_path = state_path
         self.epsilon = epsilon
         self.strategy = strategy
-        if strategy == "wave":
-            self.grid = build_wave_grid()
-        else:
-            self.grid = build_vwap_grid()
+        self.grid = GRID_BUILDERS[strategy]()
         self.stats = {}          # key(tuple) -> {"n","reward_sum","wins","losses"}  (GENEL/global)
         self.symbol_stats = {}   # (symbol, key(tuple)) -> {...}                      (coin bazli)
         self._load()
@@ -167,7 +175,7 @@ class Learner:
             rows.append((avg_r, win_rate, s["n"], s.get("breakeven", 0), p))
 
         rows.sort(key=lambda r: r[0], reverse=True)
-        first_col = {"wave": "atr_x", "vwap": "band_x"}[self.strategy]
+        first_col = FIRST_COL[self.strategy]
         lines = [f"{first_col:>6} {'tp_x':>6} {'n':>4} {'winrate':>8} {'basabas':>8} {'avgR':>7}"]
         for avg_r, win_rate, n, breakeven, p in rows[:top_n]:
             first_val = p.key()[0]  # deviation_pct (wave) / band_mult (vwap)

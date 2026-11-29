@@ -29,6 +29,7 @@ ONEMLI: Bu script hicbir zaman gercek emir gondermez. Sadece simulasyon
 yapar ve sinyal/sonuc yazdirir. Yatirim tavsiyesi degildir.
 """
 import argparse
+import os
 import time
 from datetime import datetime, timezone
 
@@ -40,6 +41,7 @@ from wave_detector import (
     wave1_has_internal_structure, higher_timeframe_trend,
 )
 from vwap_detector import detect_vwap_signal, VwapParams
+from rsi_div_detector import detect_rsi_div_signal, RsiDivParams
 
 # Her islem zaman diliminin trend teyidi icin baktigi "bir ust derece"
 # zaman dilimi -- knowledge_base.md'deki derece hiyerarsisi ilkesinin
@@ -158,9 +160,27 @@ def _find_vwap_setup(df, params: VwapParams, symbol, timeframe, exchange=None):
     return sig["direction"], sig["entry"], sig["tp"], sig["sl"], extra
 
 
+_TF_MS_ALL = {"1m": 60_000, "5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
+
+
+def _find_rsidiv_setup(df, params: RsiDivParams, symbol, timeframe, exchange=None):
+    """RSI uyumsuzlugu (RSI Uyumsuzluk Radari sitesiyle ayni kurallar). Yalnizca onayi SON KAPANMIS
+    mumda olan sinyal; giris anlik fiyattan, TP = 3R (kismi kar 1.5R'de profil ayarlarindan)."""
+    now_ms = int(time.time() * 1000)
+    sig = detect_rsi_div_signal(df, params, _TF_MS_ALL[timeframe], now_ms)
+    if sig is None:
+        log(f"{symbol} {timeframe} | taze RSI uyumsuzlugu yok.")
+        return None
+    sig_id = f"{symbol}|{sig['confirm_time']}"
+    extra = (f"rsi {sig['rsi1']:.1f}->{sig['rsi2']:.1f} | fiyat {sig['price1']:.6g}->{sig['price2']:.6g} "
+             f"| skor={sig['score']} | sinyal={sig_id}")
+    return sig["direction"], sig["entry"], sig["tp"], sig["sl"], extra, sig_id
+
+
 STRATEGY_FINDERS = {
     "wave": _find_wave_setup,
     "vwap": _find_vwap_setup,
+    "rsidiv": _find_rsidiv_setup,
 }
 
 
@@ -177,7 +197,11 @@ def try_open_position(exchange, symbol, timeframe, limit, learner: Learner, acco
     found = finder(df, params, symbol, timeframe, exchange=exchange)
     if found is None:
         return
-    direction, entry, tp, sl, extra = found
+    direction, entry, tp, sl, extra = found[:5]
+    signal_id = found[5] if len(found) > 5 else ""
+    if signal_id and account.signal_used(signal_id):
+        log(f"{symbol} {timeframe} | bu sinyalle zaten islem acildi ({signal_id}) -> atlaniyor.")
+        return
 
     # TP/SL seviyeleri bir pivot/referans noktasina gore hesaplaniyor ama entry,
     # o anki (daha guncel) son kapanis fiyati -- fiyat referanstan bu yana TP
@@ -193,7 +217,7 @@ def try_open_position(exchange, symbol, timeframe, limit, learner: Learner, acco
 
     pos = account.open_trade(
         symbol=symbol, side=direction, entry=entry, tp=tp, sl=sl,
-        param_key=params.key(),
+        param_key=params.key(), signal_id=signal_id,
     )
     if pos:
         # Sabit risk modunda "kaldirac/margin" sadece teminat muhasebesi icin (anlamsiz ve
@@ -436,8 +460,9 @@ def main():
     parser = argparse.ArgumentParser(description="Elliott Wave Dalga-3 Ogrenen Ajan (OKX, SANAL/paper trading, coklu-coin)")
     parser.add_argument("--symbols", default=",".join(POPULAR_COINS),
                          help="Virgulle ayrilmis coin listesi, orn: BTC/USDT,ETH/USDT,SOL/USDT")
-    parser.add_argument("--strategy", default="wave", choices=["wave", "vwap"],
-                         help="wave = Elliott Wave dalga-3 (trend takip), vwap = VWAP'a donus (mean-reversion)")
+    parser.add_argument("--strategy", default="wave", choices=["wave", "vwap", "rsidiv"],
+                         help="wave = Elliott Wave dalga-3 (trend takip), vwap = VWAP'a donus (mean-reversion), "
+                              "rsidiv = RSI uyumsuzlugu (RSI Uyumsuzluk Radari kurallari)")
     parser.add_argument("--timeframe", default="1h")
     parser.add_argument("--market", default="swap", choices=["swap", "spot"])
     parser.add_argument("--limit", type=int, default=300)
@@ -465,6 +490,10 @@ def main():
                          help="Kismi kar alirken kapatilacak oran (0.5 = pozisyonun yarisi)")
     parser.add_argument("--trail-giveback-pct", type=float, default=0.5,
                          help="Kismi alindiktan sonra, SL kazancin en fazla bu oranini geri verecek sekilde takip eder")
+    parser.add_argument("--after-partial-stop", default="fill", choices=["fill", "entry"],
+                         help="Kismi kardan sonra stop: fill = kismi kar fiyatina (varsayilan), entry = giris fiyatina")
+    parser.add_argument("--no-trail", action="store_true",
+                         help="Kismi kardan sonra iz suren stop kapali (kalan pozisyon TP'yi ya da stopu bekler)")
     parser.add_argument("--epsilon", type=float, default=0.25, help="Ogrenen ajanin kesif (explore) orani")
     parser.add_argument("--data-dir", default="./data", help="Ogrenme/islem gecmisi kayit klasoru")
     parser.add_argument("--once", action="store_true", help="Tek tam tarama yap ve cik (debug icin)")
@@ -514,6 +543,8 @@ def main():
         risk_per_trade=args.risk_per_trade,
         min_sl_pct=args.min_sl_pct,
         max_sl_pct=args.max_sl_pct,
+        after_partial_stop=args.after_partial_stop,
+        trail=not args.no_trail,
     )
     learner_cls = PooledLearner if args.pooled_learning else Learner
     learner = learner_cls(state_path=f"{args.data_dir}/learner_state.json", epsilon=args.epsilon, strategy=args.strategy)
@@ -532,6 +563,8 @@ def main():
 
     if args.once:
         run_cycle(exchange, symbols, args.timeframe, args.limit, learner, account, args.strategy, notify=args.telegram_notify)
+        if not os.path.exists(account.state_path):
+            account.save()   # yeni profil henuz islem acmadiysa da panel/saglik kontrolu bos hesabi gorsun
         print_report(account, learner, symbols)
         return
 

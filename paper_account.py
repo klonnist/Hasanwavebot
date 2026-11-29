@@ -37,6 +37,7 @@ class Position:
     partial_tp_done: bool = False      # kismi kar alindi mi
     partial_pnl_realized: float = 0.0  # kismi kar alimindan simdiye kadar gerceklesen toplam USDT
     last_check_time: str = ""          # fiyat hareketinin en son islendigi zaman (bos = open_time); bot seyrek calisinca kacirilan mumlari telafi icin
+    signal_id: str = ""                # sinyal kimligi (rsidiv: sembol|onay mumu); ayni sinyale iki kez girmemek icin
 
 
 def initial_sl_for_record(pos: "Position") -> float:
@@ -52,7 +53,8 @@ class PaperAccount:
                  breakeven_r: float = 1.0, partial_tp_r: float = 1.5,
                  partial_tp_fraction: float = 0.5, trail_giveback_pct: float = 0.5,
                  persist: bool = True, risk_per_trade: float = 0.0, min_sl_pct: float = 0.0,
-                 max_sl_pct: float = 0.0, partial_at_level: bool = False):
+                 max_sl_pct: float = 0.0, partial_at_level: bool = False,
+                 after_partial_stop: str = "fill", trail: bool = True):
         # partial_at_level (YALNIZ BACKTEST icin, canli bot varsayilan False): mum ucu (high/low) ile
         # calisan backtest'te kismi kar, mumun EN UC fiyatindan degil tam partial_tp_r (1.5R) SEVIYESINDEN
         # alinir (limit emri gibi); ayrica TP 1.5R'den yakinsa fiyat once TP'ye degecegi icin kismi kar
@@ -60,6 +62,11 @@ class PaperAccount:
         # Aksi halde backtest, kismi kar alan islemleri mumun en iyi fiyatindan tamamen kapatmis gibi
         # hesaplar ve sonuclari sisirir.
         self.partial_at_level = partial_at_level
+        # Kismi kardan sonra stop nereye: "fill" (varsayilan, kismi kar fiyatina) ya da "entry"
+        # (giris fiyatina -- RSI Uyumsuzluk sitesinin kurali). trail=False: kismi sonrasi iz suren
+        # stop kapali, kalan pozisyon TP'yi ya da stopu bekler. Varsayilanlar eski davranisi korur.
+        self.after_partial_stop = after_partial_stop
+        self.trail = trail
         # risk_per_trade > 0: SABIT RISK modu ("1R" = bu tutar, USDT). Pozisyon
         # buyuklugu sabit teminat x kaldirac yerine stop mesafesine gore ayarlanir
         # (size = risk_per_trade / stop mesafesi), boylece SL'e carpan her islem
@@ -130,6 +137,13 @@ class PaperAccount:
             return
         self.save()
 
+    @staticmethod
+    def _pos_dict(p: Position) -> dict:
+        d = asdict(p)
+        if not d.get("signal_id"):
+            d.pop("signal_id", None)   # sinyal kimligi kullanmayan profillerin durum dosyasi degismesin
+        return d
+
     def save(self):
         """persist=False olsa bile diske yazmayi ZORLAR -- backtest.py replay
         bittikten sonra son durumu bir kez kaydetmek icin (bkz. __init__)."""
@@ -138,7 +152,7 @@ class PaperAccount:
             "balance": self.balance,
             "starting_balance": self.starting_balance,
             "history": self.history,
-            "open_positions": {sym: asdict(p) for sym, p in self.open_positions.items()},
+            "open_positions": {sym: self._pos_dict(p) for sym, p in self.open_positions.items()},
         }
         with open(self.state_path, "w") as f:
             json.dump(data, f, indent=2, default=str)
@@ -160,7 +174,8 @@ class PaperAccount:
         return sum(1 for p in self.open_positions.values() if p.side == side)
 
     # ---------------- trading ----------------
-    def open_trade(self, symbol: str, side: str, entry: float, tp: float, sl: float, param_key: tuple):
+    def open_trade(self, symbol: str, side: str, entry: float, tp: float, sl: float, param_key: tuple,
+                   signal_id: str = ""):
         if symbol in self.open_positions or not self.can_open_new():
             return None
         risk_per_unit = abs(entry - sl)
@@ -214,7 +229,7 @@ class PaperAccount:
             risk_amount=risk_amount, size=size, param_key=param_key,
             open_time=open_time, leverage=self.leverage, notional=notional, margin=margin,
             last_funding_time=open_time, last_price=entry,
-            initial_sl=sl, initial_risk_amount=risk_amount,
+            initial_sl=sl, initial_risk_amount=risk_amount, signal_id=signal_id,
         )
         self.open_positions[symbol] = pos
         self._save()
@@ -289,13 +304,14 @@ class PaperAccount:
             # "2 x kismi kar" kadar guvence altina alinmis olur ("risksiz kalan
             # pozisyon" / risk-free runner). Asagidaki (3) adim buradan itibaren
             # devam eder, sadece bu tabanin USTUNE cikan ek kazanci geri verir.
-            pos.sl = max(pos.sl, fill_price) if pos.side == "BUY" else min(pos.sl, fill_price)
+            stop_level = pos.entry if self.after_partial_stop == "entry" else fill_price
+            pos.sl = max(pos.sl, stop_level) if pos.side == "BUY" else min(pos.sl, stop_level)
             partial_event = {"price": fill_price, "pnl": partial_pnl}
 
         # 3) Trailing stop: kismi alindiktan sonra, fiyat ilerledikce SL'i
         # kazancin en fazla trail_giveback_pct kadarini geri verecek sekilde
         # yukari (BUY) / asagi (SELL) cek -- orijinal TP'yi hic asmaz (sinir/cati).
-        if pos.partial_tp_done:
+        if pos.partial_tp_done and self.trail:
             if pos.side == "BUY":
                 candidate = min(pos.entry + (last_price - pos.entry) * (1 - self.trail_giveback_pct), pos.tp)
                 pos.sl = max(pos.sl, candidate)
@@ -322,6 +338,8 @@ class PaperAccount:
                 "open_time": pos.open_time, "close_time": self._now_iso(),
                 "balance_after": round(self.balance, 4),
             }
+            if pos.signal_id:
+                record["signal_id"] = pos.signal_id
             self.history.append(record)
             self._save()
             if not self.partial_at_level:
@@ -383,10 +401,19 @@ class PaperAccount:
             "close_time": self._now_iso(),
             "balance_after": round(self.balance, 4),
         }
+        if pos.signal_id:
+            result["signal_id"] = pos.signal_id
         self.history.append(result)
         del self.open_positions[symbol]
         self._save()
         return result
+
+    def signal_used(self, signal_id: str) -> bool:
+        """Bu sinyalle daha once (acik ya da kapanmis) islem acildi mi?"""
+        if not signal_id:
+            return False
+        return (any(p.signal_id == signal_id for p in self.open_positions.values())
+                or any(t.get("signal_id") == signal_id for t in self.history))
 
     def stats(self) -> dict:
         unrealized_pnl = round(sum(p.unrealized_pnl for p in self.open_positions.values()), 2)

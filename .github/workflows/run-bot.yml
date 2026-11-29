@@ -69,6 +69,13 @@ jobs:
         continue-on-error: true
         run: python main.py --timeframe 1d --top-n 50 --universe-file ./data/universe_top50.json --risk-per-trade 100 --leverage 10000 --max-open 999 --max-portfolio-risk-pct 1000 --max-same-direction 999 --pooled-learning --min-sl-pct 0.5 --max-sl-pct 30 --data-dir ./data/r50u-1d --once
 
+      # RSI uyumsuzlugu (RSI Uyumsuzluk Radari sitesiyle ayni kurallar): 4h, sitenin 18 coini, sabit risk 1R=100 USDT.
+      # Cikis sitedeki gibi: 1.5R'de yarisi + stop girise (basabas), kalan 3R hedefte; iz suren stop yok.
+      # --breakeven-r 99: ayri basabas adimi kapali (stop yalniz kismi kardan sonra girise cekilir).
+      - name: Scan rsidiv-4h (RSI uyumsuzlugu, 4h, 18 coin, sabit risk 1R=100 USDT)
+        continue-on-error: true
+        run: python main.py --strategy rsidiv --timeframe 4h --symbols BTC/USDT,ETH/USDT,XRP/USDT,AVAX/USDT,SOL/USDT,BNB/USDT,DOGE/USDT,ADA/USDT,LINK/USDT,DOT/USDT,LTC/USDT,TRX/USDT,NEAR/USDT,SUI/USDT,CRV/USDT,AAVE/USDT,ATOM/USDT,WLD/USDT --risk-per-trade 100 --leverage 100 --max-open 10 --max-portfolio-risk-pct 11 --max-same-direction 6 --breakeven-r 99 --partial-tp-r 1.5 --partial-tp-fraction 0.5 --after-partial-stop entry --no-trail --data-dir ./data/rsidiv-4h --once
+
       - name: Commit updated state
         run: |
           git config user.name "github-actions[bot]"
