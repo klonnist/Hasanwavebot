@@ -192,7 +192,7 @@
     }
     const warm = v.start - CONFIG.BOT.warmupBars * TF.ms;
     const pages = v.coins.length * OKX.estimatePages(TF, warm, Math.min(v.end + DAY - 1, Date.now()));
-    $('sim-estimate').textContent = '≈ ' + pages + ' OKX isteği · ~' + Math.max(1, Math.round((pages * 0.3) / 60)) + ' dk (aynı oturumda indirilen veri tekrar indirilmez)';
+    $('sim-estimate').textContent = '≈ ' + pages + ' OKX isteği · ~' + Math.max(1, Math.round((pages * 0.7) / 60)) + ' dk (aynı oturumda indirilen veri tekrar indirilmez)';
   }
 
   let running = null;
