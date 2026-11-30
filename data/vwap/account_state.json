@@ -1,5 +1,5 @@
 {
-  "balance": 21966.17634837583,
+  "balance": 21949.968645360987,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -50914,33 +50914,115 @@
       "open_time": "2026-11-30T16:01:38+00:00",
       "close_time": "2026-11-30T16:16:08+00:00",
       "balance_after": 21966.1763
-    }
-  ],
-  "open_positions": {
-    "DOGE/USDT:USDT": {
+    },
+    {
       "symbol": "DOGE/USDT:USDT",
       "side": "SELL",
       "entry": 0.05776,
+      "exit": 0.057947231385227484,
       "tp": 0.057493423787215114,
-      "sl": 0.057947231385227484,
-      "risk_amount": 16.2077030148446,
-      "size": 86565.09695290859,
+      "initial_sl": 0.057947231385227484,
+      "result": "SL",
+      "pnl": -16.2077,
+      "final_leg_pnl": -16.2077,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         0.5,
         0.5
       ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
       "open_time": "2026-11-30T16:16:06+00:00",
+      "close_time": "2026-11-30T16:31:30+00:00",
+      "balance_after": 21949.9686
+    }
+  ],
+  "open_positions": {
+    "BTC/USDT:USDT": {
+      "symbol": "BTC/USDT:USDT",
+      "side": "BUY",
+      "entry": 58871.3,
+      "tp": 59578.53589471663,
+      "sl": 58670.27940022426,
+      "risk_amount": 17.072886090144426,
+      "size": 0.08493102751255704,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "open_time": "2026-11-30T16:31:28+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-11-30T16:16:06+00:00",
+      "last_funding_time": "2026-11-30T16:31:28+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.05776,
+      "last_price": 58871.3,
       "unrealized_pnl": 0.0,
       "unrealized_r": 0.0,
-      "initial_sl": 0.057947231385227484,
-      "initial_risk_amount": 16.2077030148446,
+      "initial_sl": 58670.27940022426,
+      "initial_risk_amount": 17.072886090144426,
+      "breakeven_done": false,
+      "partial_tp_done": false,
+      "partial_pnl_realized": 0.0,
+      "last_check_time": ""
+    },
+    "ETH/USDT:USDT": {
+      "symbol": "ETH/USDT:USDT",
+      "side": "BUY",
+      "entry": 1633.06,
+      "tp": 1643.2453144430838,
+      "sl": 1625.38978930356,
+      "risk_amount": 23.484166829264943,
+      "size": 3.061736862087125,
+      "param_key": [
+        1.5,
+        0.5,
+        0.5
+      ],
+      "open_time": "2026-11-30T16:31:28+00:00",
+      "leverage": 10.0,
+      "notional": 5000.0,
+      "margin": 500.0,
+      "last_funding_time": "2026-11-30T16:31:28+00:00",
+      "funding_paid": 0.0,
+      "last_price": 1633.06,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 1625.38978930356,
+      "initial_risk_amount": 23.484166829264943,
+      "breakeven_done": false,
+      "partial_tp_done": false,
+      "partial_pnl_realized": 0.0,
+      "last_check_time": ""
+    },
+    "XRP/USDT:USDT": {
+      "symbol": "XRP/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.9272,
+      "tp": 0.939694099287567,
+      "sl": 0.9223199574027514,
+      "risk_amount": 26.31601918274705,
+      "size": 5392.579810181191,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "open_time": "2026-11-30T16:31:29+00:00",
+      "leverage": 10.0,
+      "notional": 5000.0,
+      "margin": 500.0,
+      "last_funding_time": "2026-11-30T16:31:29+00:00",
+      "funding_paid": 0.0,
+      "last_price": 0.9272,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 0.9223199574027514,
+      "initial_risk_amount": 26.31601918274705,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
