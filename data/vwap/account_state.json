@@ -1,5 +1,5 @@
 {
-  "balance": 21918.4694814273,
+  "balance": 22017.46192442998,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -49210,44 +49210,39 @@
       "open_time": "2026-11-29T21:46:05+00:00",
       "close_time": "2026-11-30T00:01:30+00:00",
       "balance_after": 21918.4695
-    }
-  ],
-  "open_positions": {
-    "AVAX/USDT:USDT": {
+    },
+    {
       "symbol": "AVAX/USDT:USDT",
       "side": "BUY",
       "entry": 6.282,
+      "exit": 6.406374105388569,
       "tp": 6.406374105388569,
-      "sl": 6.282,
-      "risk_amount": 86.19867784509918,
-      "size": 795.924864692773,
+      "initial_sl": 6.173699981155417,
+      "result": "TP",
+      "pnl": 98.9924,
+      "final_leg_pnl": 98.9924,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": 1.148,
       "param_key": [
         2.5,
         0.5,
         0.5
       ],
-      "open_time": "2026-11-29T23:16:08+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-11-29T23:16:08+00:00",
       "funding_paid": 0.0,
-      "last_price": 6.383,
-      "unrealized_pnl": 80.3884,
-      "unrealized_r": 0.933,
-      "initial_sl": 6.173699981155417,
-      "initial_risk_amount": 86.19867784509918,
-      "breakeven_done": true,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-11-30T01:01:31+00:00"
-    },
+      "open_time": "2026-11-29T23:16:08+00:00",
+      "close_time": "2026-11-30T01:16:10+00:00",
+      "balance_after": 22017.4619
+    }
+  ],
+  "open_positions": {
     "ADA/USDT:USDT": {
       "symbol": "ADA/USDT:USDT",
       "side": "BUY",
       "entry": 0.1442,
       "tp": 0.1468485133253792,
-      "sl": 0.1430688069730723,
+      "sl": 0.1442,
       "risk_amount": 39.22305918611945,
       "size": 34674.06380027739,
       "param_key": [
@@ -49261,15 +49256,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-11-30T00:46:08+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.1439,
-      "unrealized_pnl": -10.4022,
-      "unrealized_r": -0.265,
+      "last_price": 0.1452,
+      "unrealized_pnl": 34.6741,
+      "unrealized_r": 0.884,
       "initial_sl": 0.1430688069730723,
       "initial_risk_amount": 39.22305918611945,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-11-30T01:01:29+00:00"
+      "last_check_time": "2026-11-30T01:16:09+00:00"
     },
     "LINK/USDT:USDT": {
       "symbol": "LINK/USDT:USDT",
@@ -49290,15 +49285,44 @@
       "margin": 500.0,
       "last_funding_time": "2026-11-30T00:46:10+00:00",
       "funding_paid": 0.0,
-      "last_price": 9.11,
-      "unrealized_pnl": -9.8598,
-      "unrealized_r": -0.311,
+      "last_price": 9.178,
+      "unrealized_pnl": 27.3883,
+      "unrealized_r": 0.863,
       "initial_sl": 9.070073323352412,
       "initial_risk_amount": 31.73021288759196,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-11-30T01:01:33+00:00"
+      "last_check_time": "2026-11-30T01:16:11+00:00"
+    },
+    "ETHFI/USDT:USDT": {
+      "symbol": "ETHFI/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.4236,
+      "tp": 0.4311333446692659,
+      "sl": 0.4198661216998973,
+      "risk_amount": 44.07316218251521,
+      "size": 11803.588290840416,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "open_time": "2026-11-30T01:16:11+00:00",
+      "leverage": 10.0,
+      "notional": 5000.0,
+      "margin": 500.0,
+      "last_funding_time": "2026-11-30T01:16:11+00:00",
+      "funding_paid": 0.0,
+      "last_price": 0.4236,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 0.4198661216998973,
+      "initial_risk_amount": 44.07316218251521,
+      "breakeven_done": false,
+      "partial_tp_done": false,
+      "partial_pnl_realized": 0.0,
+      "last_check_time": ""
     }
   }
 }
