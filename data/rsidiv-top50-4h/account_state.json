@@ -1,38 +1,34 @@
 {
-  "balance": 9999.344736415555,
+  "balance": 9899.344736415555,
   "starting_balance": 10000.0,
-  "history": [],
-  "open_positions": {
-    "NES/USDT:USDT": {
+  "history": [
+    {
       "symbol": "NES/USDT:USDT",
       "side": "SELL",
       "entry": 0.291,
+      "exit": 0.35426460370881374,
       "tp": 0.1012061888735587,
-      "sl": 0.35426460370881374,
-      "risk_amount": 100.0,
-      "size": 1580.6627108622577,
+      "initial_sl": 0.35426460370881374,
+      "result": "SL",
+      "pnl": -100.0,
+      "final_leg_pnl": -100.0,
+      "partial_taken": false,
+      "notional": 459.97,
+      "r_multiple": -1.0,
       "param_key": [
         3.0,
         1.5,
         0.5
       ],
-      "open_time": "2026-11-29T20:03:19+00:00",
       "leverage": 100.0,
-      "notional": 459.97284886091694,
-      "margin": 4.59972848860917,
-      "last_funding_time": "2026-11-30T20:03:19+00:00",
-      "funding_paid": 0.8181640121490885,
-      "last_price": 0.3354,
-      "unrealized_pnl": -70.1814,
-      "unrealized_r": -0.702,
-      "initial_sl": 0.35426460370881374,
-      "initial_risk_amount": 100.0,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-01T02:04:01+00:00",
+      "funding_paid": 0.8182,
+      "open_time": "2026-11-29T20:03:19+00:00",
+      "close_time": "2026-12-01T02:18:37+00:00",
+      "balance_after": 9899.3447,
       "signal_id": "NES/USDT:USDT|1795968000000"
-    },
+    }
+  ],
+  "open_positions": {
     "PEOPLE/USDT:USDT": {
       "symbol": "PEOPLE/USDT:USDT",
       "side": "SELL",
@@ -52,15 +48,15 @@
       "margin": 6.097651688761426,
       "last_funding_time": "2026-12-01T00:03:14+00:00",
       "funding_paid": -0.18292955066284278,
-      "last_price": 0.005018,
-      "unrealized_pnl": -35.0824,
-      "unrealized_r": -0.351,
+      "last_price": 0.005066,
+      "unrealized_pnl": -41.2507,
+      "unrealized_r": -0.413,
       "initial_sl": 0.005523168423221927,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-01T02:04:02+00:00",
+      "last_check_time": "2026-12-01T02:18:38+00:00",
       "signal_id": "PEOPLE/USDT:USDT|1795982400000"
     },
     "WCT/USDT:USDT": {
@@ -82,15 +78,15 @@
       "margin": 12.238225930719677,
       "last_funding_time": "2026-12-01T00:03:45+00:00",
       "funding_paid": 0.020029122963913442,
-      "last_price": 0.02759,
-      "unrealized_pnl": 29.9934,
-      "unrealized_r": 0.3,
+      "last_price": 0.02779,
+      "unrealized_pnl": 39.0823,
+      "unrealized_r": 0.391,
       "initial_sl": 0.024729517662735585,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-01T02:04:03+00:00",
+      "last_check_time": "2026-12-01T02:18:39+00:00",
       "signal_id": "WCT/USDT:USDT|1796011200000"
     }
   }
