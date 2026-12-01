@@ -1,5 +1,5 @@
 {
-  "balance": 21662.25177252069,
+  "balance": 21715.249364109568,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -52222,6 +52222,96 @@
       "open_time": "2026-12-01T11:46:12+00:00",
       "close_time": "2026-12-01T13:01:36+00:00",
       "balance_after": 21662.2518
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "result": "PARTIAL_TP",
+      "entry": 61238.4,
+      "exit": 60854.10227899921,
+      "tp": 59946.170088594474,
+      "initial_sl": 61494.59848066719,
+      "pnl": 15.6886,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        0.75,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-01T10:46:10+00:00",
+      "close_time": "2026-12-01T13:31:15+00:00",
+      "balance_after": 21677.9404
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "entry": 61238.4,
+      "exit": 60854.10227899921,
+      "tp": 59946.170088594474,
+      "initial_sl": 61494.59848066719,
+      "result": "SL",
+      "pnl": 31.3772,
+      "final_leg_pnl": 15.6886,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        0.75,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-01T10:46:10+00:00",
+      "close_time": "2026-12-01T13:31:15+00:00",
+      "balance_after": 21693.629
+    },
+    {
+      "symbol": "ADA/USDT:USDT",
+      "side": "SELL",
+      "result": "PARTIAL_TP",
+      "entry": 0.1511,
+      "exit": 0.15044663131243996,
+      "tp": 0.14528895426039826,
+      "initial_sl": 0.15153557912504004,
+      "pnl": 10.8102,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-01T13:01:36+00:00",
+      "close_time": "2026-12-01T13:31:18+00:00",
+      "balance_after": 21704.4392
+    },
+    {
+      "symbol": "ADA/USDT:USDT",
+      "side": "SELL",
+      "entry": 0.1511,
+      "exit": 0.15044663131243996,
+      "tp": 0.14528895426039826,
+      "initial_sl": 0.15153557912504004,
+      "result": "SL",
+      "pnl": 21.6204,
+      "final_leg_pnl": 10.8102,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-01T13:01:36+00:00",
+      "close_time": "2026-12-01T13:31:18+00:00",
+      "balance_after": 21715.2494
     }
   ],
   "open_positions": {
@@ -52244,73 +52334,73 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-01T11:16:11+00:00",
       "funding_paid": -0.5,
-      "last_price": 73.77,
-      "unrealized_pnl": -8.1466,
-      "unrealized_r": -0.155,
+      "last_price": 73.39,
+      "unrealized_pnl": 17.6511,
+      "unrealized_r": 0.335,
       "initial_sl": 74.42632777125297,
       "initial_risk_amount": 52.70385412443759,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-01T13:16:06+00:00"
+      "last_check_time": "2026-12-01T13:31:17+00:00"
     },
-    "BTC/USDT:USDT": {
-      "symbol": "BTC/USDT:USDT",
+    "ETH/USDT:USDT": {
+      "symbol": "ETH/USDT:USDT",
       "side": "SELL",
-      "entry": 61238.4,
-      "tp": 59946.170088594474,
-      "sl": 61494.59848066719,
-      "risk_amount": 20.918123323534733,
-      "size": 0.0816481162146627,
+      "entry": 1707.79,
+      "tp": 1682.9273616141527,
+      "sl": 1710.2342326136493,
+      "risk_amount": 7.156127549784573,
+      "size": 2.927760438929845,
       "param_key": [
-        2.0,
-        0.75,
+        1.5,
+        0.5,
         0.5
       ],
-      "open_time": "2026-12-01T10:46:10+00:00",
+      "open_time": "2026-12-01T13:31:16+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-01T10:46:10+00:00",
+      "last_funding_time": "2026-12-01T13:31:16+00:00",
       "funding_paid": 0.0,
-      "last_price": 61028.2,
-      "unrealized_pnl": 17.1624,
-      "unrealized_r": 0.82,
-      "initial_sl": 61494.59848066719,
-      "initial_risk_amount": 20.918123323534733,
+      "last_price": 1707.79,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 1710.2342326136493,
+      "initial_risk_amount": 7.156127549784573,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-01T13:16:04+00:00"
+      "last_check_time": ""
     },
-    "ADA/USDT:USDT": {
-      "symbol": "ADA/USDT:USDT",
+    "AVAX/USDT:USDT": {
+      "symbol": "AVAX/USDT:USDT",
       "side": "SELL",
-      "entry": 0.1511,
-      "tp": 0.14528895426039826,
-      "sl": 0.15153557912504004,
-      "risk_amount": 14.413604402383369,
-      "size": 33090.668431502316,
+      "entry": 6.597,
+      "tp": 6.442961556075033,
+      "sl": 6.609851800549985,
+      "risk_amount": 9.740640101549882,
+      "size": 757.9202667879339,
       "param_key": [
-        2.0,
+        1.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-01T13:01:36+00:00",
+      "open_time": "2026-12-01T13:31:18+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-01T13:01:36+00:00",
+      "last_funding_time": "2026-12-01T13:31:18+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.1511,
+      "last_price": 6.597,
       "unrealized_pnl": 0.0,
       "unrealized_r": 0.0,
-      "initial_sl": 0.15153557912504004,
-      "initial_risk_amount": 14.413604402383369,
+      "initial_sl": 6.609851800549985,
+      "initial_risk_amount": 9.740640101549882,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-01T13:16:07+00:00"
+      "last_check_time": ""
     }
   }
 }
