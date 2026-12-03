@@ -1,5 +1,5 @@
 {
-  "balance": 10001.561080024652,
+  "balance": 9901.583113057672,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -145,6 +145,31 @@
       "close_time": "2026-12-03T10:03:40+00:00",
       "balance_after": 10001.5611,
       "signal_id": "PONS/USDT:USDT|1796198400000"
+    },
+    {
+      "symbol": "MON/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.009052,
+      "exit": 0.00802009377606527,
+      "tp": 0.012147718671804187,
+      "initial_sl": 0.00802009377606527,
+      "result": "SL",
+      "pnl": -100.0,
+      "final_leg_pnl": -100.0,
+      "partial_taken": false,
+      "notional": 877.21,
+      "r_multiple": -1.0,
+      "param_key": [
+        3.0,
+        1.5,
+        0.5
+      ],
+      "leverage": 100.0,
+      "funding_paid": -0.1576,
+      "open_time": "2026-12-03T00:03:38+00:00",
+      "close_time": "2026-12-03T12:18:17+00:00",
+      "balance_after": 9901.5611,
+      "signal_id": "MON/USDT:USDT|1796241600000"
     }
   ],
   "open_positions": {
@@ -167,15 +192,15 @@
       "margin": 6.097651688761426,
       "last_funding_time": "2026-12-03T08:03:14+00:00",
       "funding_paid": -0.510062479715419,
-      "last_price": 0.004657,
-      "unrealized_pnl": 11.3086,
-      "unrealized_r": 0.113,
+      "last_price": 0.004626,
+      "unrealized_pnl": 15.2923,
+      "unrealized_r": 0.153,
       "initial_sl": 0.005523168423221927,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-03T12:03:14+00:00",
+      "last_check_time": "2026-12-03T12:18:22+00:00",
       "signal_id": "PEOPLE/USDT:USDT|1795982400000"
     },
     "WCT/USDT:USDT": {
@@ -197,15 +222,15 @@
       "margin": 12.238225930719677,
       "last_funding_time": "2026-12-03T08:03:45+00:00",
       "funding_paid": 0.4483670305391022,
-      "last_price": 0.02647,
-      "unrealized_pnl": -20.9045,
-      "unrealized_r": -0.209,
+      "last_price": 0.02633,
+      "unrealized_pnl": -27.2667,
+      "unrealized_r": -0.273,
       "initial_sl": 0.024729517662735585,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-03T12:03:14+00:00",
+      "last_check_time": "2026-12-03T12:18:22+00:00",
       "signal_id": "WCT/USDT:USDT|1796011200000"
     },
     "WLFI/USDT:USDT": {
@@ -227,15 +252,15 @@
       "margin": 3.324189025743707,
       "last_funding_time": "2026-12-03T08:03:24+00:00",
       "funding_paid": -1.1922373634363608,
-      "last_price": 0.01176,
-      "unrealized_pnl": -90.0602,
-      "unrealized_r": -0.901,
+      "last_price": 0.01168,
+      "unrealized_pnl": -91.7089,
+      "unrealized_r": -0.917,
       "initial_sl": 0.011277688691863332,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-03T12:03:09+00:00",
+      "last_check_time": "2026-12-03T12:18:14+00:00",
       "signal_id": "WLFI/USDT:USDT|1796126400000"
     },
     "PONS/USDT:USDT": {
@@ -255,48 +280,18 @@
       "leverage": 100.0,
       "notional": 440.6606603920388,
       "margin": 4.4066066039203875,
-      "last_funding_time": "2026-12-03T04:03:17+00:00",
-      "funding_paid": -0.05592311340241826,
-      "last_price": 0.09925,
-      "unrealized_pnl": 67.4903,
-      "unrealized_r": 1.35,
+      "last_funding_time": "2026-12-03T12:03:17+00:00",
+      "funding_paid": -0.0779561464220202,
+      "last_price": 0.09914,
+      "unrealized_pnl": 67.9039,
+      "unrealized_r": 1.358,
       "initial_sl": 0.13049821453720553,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": true,
       "partial_pnl_realized": 75.0,
-      "last_check_time": "2026-12-03T12:03:12+00:00",
+      "last_check_time": "2026-12-03T12:18:19+00:00",
       "signal_id": "PONS/USDT:USDT|1796198400000"
-    },
-    "MON/USDT:USDT": {
-      "symbol": "MON/USDT:USDT",
-      "side": "BUY",
-      "entry": 0.009052,
-      "tp": 0.012147718671804187,
-      "sl": 0.00802009377606527,
-      "risk_amount": 100.0,
-      "size": 96908.03067229611,
-      "param_key": [
-        3.0,
-        1.5,
-        0.5
-      ],
-      "open_time": "2026-12-03T00:03:38+00:00",
-      "leverage": 100.0,
-      "notional": 877.2114936456243,
-      "margin": 8.772114936456243,
-      "last_funding_time": "2026-12-03T08:03:38+00:00",
-      "funding_paid": -0.15759952453799178,
-      "last_price": 0.008253,
-      "unrealized_pnl": -77.4295,
-      "unrealized_r": -0.774,
-      "initial_sl": 0.00802009377606527,
-      "initial_risk_amount": 100.0,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-03T12:03:10+00:00",
-      "signal_id": "MON/USDT:USDT|1796241600000"
     }
   }
 }
