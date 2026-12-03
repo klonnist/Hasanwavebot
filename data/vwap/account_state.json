@@ -1,5 +1,5 @@
 {
-  "balance": 22031.228885564764,
+  "balance": 21815.75454579937,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -56620,95 +56620,79 @@
       "open_time": "2026-12-03T06:46:06+00:00",
       "close_time": "2026-12-03T07:16:00+00:00",
       "balance_after": 22031.2289
-    }
-  ],
-  "open_positions": {
-    "ETH/USDT:USDT": {
+    },
+    {
       "symbol": "ETH/USDT:USDT",
       "side": "BUY",
       "entry": 1604.86,
+      "exit": 1578.2357288495148,
       "tp": 1633.4897172302935,
-      "sl": 1578.2357288495148,
-      "risk_amount": 82.94889009161275,
-      "size": 3.115536557705968,
+      "initial_sl": 1578.2357288495148,
+      "result": "SL",
+      "pnl": -82.9489,
+      "final_leg_pnl": -82.9489,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.0,
         0.5,
         0.5
       ],
-      "open_time": "2026-12-03T06:46:07+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-03T06:46:07+00:00",
       "funding_paid": 0.0,
-      "last_price": 1587.69,
-      "unrealized_pnl": -53.4938,
-      "unrealized_r": -0.645,
-      "initial_sl": 1578.2357288495148,
-      "initial_risk_amount": 82.94889009161275,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-03T07:16:01+00:00"
+      "open_time": "2026-12-03T06:46:07+00:00",
+      "close_time": "2026-12-03T07:31:24+00:00",
+      "balance_after": 21948.28
     },
-    "SOL/USDT:USDT": {
+    {
       "symbol": "SOL/USDT:USDT",
       "side": "BUY",
       "entry": 68.05,
+      "exit": 66.8459757579721,
       "tp": 69.84361058872351,
-      "sl": 66.8459757579721,
-      "risk_amount": 88.46614563026442,
-      "size": 73.47538574577517,
+      "initial_sl": 66.8459757579721,
+      "result": "SL",
+      "pnl": -88.4661,
+      "final_leg_pnl": -88.4661,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.0,
         0.5,
         0.5
       ],
-      "open_time": "2026-12-03T06:46:07+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-03T06:46:07+00:00",
       "funding_paid": 0.0,
-      "last_price": 67.01,
-      "unrealized_pnl": -76.4144,
-      "unrealized_r": -0.864,
-      "initial_sl": 66.8459757579721,
-      "initial_risk_amount": 88.46614563026442,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-03T07:16:02+00:00"
+      "open_time": "2026-12-03T06:46:07+00:00",
+      "close_time": "2026-12-03T07:31:25+00:00",
+      "balance_after": 21859.8138
     },
-    "XRP/USDT:USDT": {
+    {
       "symbol": "XRP/USDT:USDT",
       "side": "BUY",
       "entry": 0.9003,
+      "exit": 0.8923666817139241,
       "tp": 0.9279221476936315,
-      "sl": 0.8923666817139241,
-      "risk_amount": 44.05930404351832,
-      "size": 5553.7043207819615,
+      "initial_sl": 0.8923666817139241,
+      "result": "SL",
+      "pnl": -44.0593,
+      "final_leg_pnl": -44.0593,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         0.75,
         0.5
       ],
-      "open_time": "2026-12-03T07:16:02+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-03T07:16:02+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.9003,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 0.8923666817139241,
-      "initial_risk_amount": 44.05930404351832,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "open_time": "2026-12-03T07:16:02+00:00",
+      "close_time": "2026-12-03T07:31:26+00:00",
+      "balance_after": 21815.7545
     }
-  }
+  ],
+  "open_positions": {}
 }
