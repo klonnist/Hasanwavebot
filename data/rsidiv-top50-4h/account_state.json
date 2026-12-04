@@ -1,5 +1,5 @@
 {
-  "balance": 9902.582733998497,
+  "balance": 9802.582733998497,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -170,6 +170,31 @@
       "close_time": "2026-12-03T12:18:17+00:00",
       "balance_after": 9901.5611,
       "signal_id": "MON/USDT:USDT|1796241600000"
+    },
+    {
+      "symbol": "WLFI/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.01613,
+      "exit": 0.011277688691863332,
+      "tp": 0.03068693392441,
+      "initial_sl": 0.011277688691863332,
+      "result": "SL",
+      "pnl": -100.0,
+      "final_leg_pnl": -100.0,
+      "partial_taken": false,
+      "notional": 332.42,
+      "r_multiple": -1.0,
+      "param_key": [
+        3.0,
+        1.5,
+        0.5
+      ],
+      "leverage": 100.0,
+      "funding_paid": -2.1636,
+      "open_time": "2026-12-01T16:03:24+00:00",
+      "close_time": "2026-12-04T00:48:13+00:00",
+      "balance_after": 9802.5827,
+      "signal_id": "WLFI/USDT:USDT|1796126400000"
     }
   ],
   "open_positions": {
@@ -192,15 +217,15 @@
       "margin": 6.097651688761426,
       "last_funding_time": "2026-12-04T00:03:14+00:00",
       "funding_paid": -0.5568562516991732,
-      "last_price": 0.004764,
-      "unrealized_pnl": -2.4416,
-      "unrealized_r": -0.024,
+      "last_price": 0.004752,
+      "unrealized_pnl": -0.8995,
+      "unrealized_r": -0.009,
       "initial_sl": 0.005523168423221927,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-04T00:34:46+00:00",
+      "last_check_time": "2026-12-04T00:48:17+00:00",
       "signal_id": "PEOPLE/USDT:USDT|1795982400000"
     },
     "WCT/USDT:USDT": {
@@ -222,46 +247,16 @@
       "margin": 12.238225930719677,
       "last_funding_time": "2026-12-04T00:03:45+00:00",
       "funding_paid": 0.4889335840253932,
-      "last_price": 0.0271,
-      "unrealized_pnl": 7.7256,
-      "unrealized_r": 0.077,
+      "last_price": 0.02705,
+      "unrealized_pnl": 5.4533,
+      "unrealized_r": 0.055,
       "initial_sl": 0.024729517662735585,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-04T00:34:46+00:00",
+      "last_check_time": "2026-12-04T00:48:18+00:00",
       "signal_id": "WCT/USDT:USDT|1796011200000"
-    },
-    "WLFI/USDT:USDT": {
-      "symbol": "WLFI/USDT:USDT",
-      "side": "BUY",
-      "entry": 0.01613,
-      "tp": 0.03068693392441,
-      "sl": 0.011277688691863332,
-      "risk_amount": 100.0,
-      "size": 20608.735435484854,
-      "param_key": [
-        3.0,
-        1.5,
-        0.5
-      ],
-      "open_time": "2026-12-01T16:03:24+00:00",
-      "leverage": 100.0,
-      "notional": 332.4189025743707,
-      "margin": 3.324189025743707,
-      "last_funding_time": "2026-12-04T00:03:24+00:00",
-      "funding_paid": -2.163598052743926,
-      "last_price": 0.01142,
-      "unrealized_pnl": -97.0671,
-      "unrealized_r": -0.971,
-      "initial_sl": 0.011277688691863332,
-      "initial_risk_amount": 100.0,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-04T00:34:42+00:00",
-      "signal_id": "WLFI/USDT:USDT|1796126400000"
     },
     "PONS/USDT:USDT": {
       "symbol": "PONS/USDT:USDT",
@@ -282,15 +277,15 @@
       "margin": 4.4066066039203875,
       "last_funding_time": "2026-12-03T20:03:17+00:00",
       "funding_paid": -0.09998917944162214,
-      "last_price": 0.11072,
-      "unrealized_pnl": 24.3642,
-      "unrealized_r": 0.487,
+      "last_price": 0.10992,
+      "unrealized_pnl": 27.3721,
+      "unrealized_r": 0.547,
       "initial_sl": 0.13049821453720553,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": true,
       "partial_pnl_realized": 75.0,
-      "last_check_time": "2026-12-04T00:34:44+00:00",
+      "last_check_time": "2026-12-04T00:48:15+00:00",
       "signal_id": "PONS/USDT:USDT|1796198400000"
     }
   }
