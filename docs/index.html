@@ -188,6 +188,12 @@
   .why-det > summary, .ct-det > summary { cursor: pointer; color: var(--accent); font-size: 12px; padding: 4px 0; }
   .why-det[open] > summary { margin-bottom: 6px; }
   /* Gunluk takvim */
+  .cal-det > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .cal-det > summary::-webkit-details-marker { display: none; }
+  .cal-det > summary h2 { margin: 0; }
+  .cal-det > summary::before { content: "▾"; color: var(--muted); font-size: 13px; }
+  .cal-det:not([open]) > summary::before { content: "▸"; }
+  .cal-det[open] > summary { margin-bottom: 12px; }
   .cal-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .cal-title { font-weight: 600; font-size: 14px; min-width: 130px; text-align: center; }
   .cal-nav:disabled { opacity: .35; cursor: default; }
@@ -418,12 +424,14 @@ function buildProfileSkeleton(p) {
   return `
     <div class="cards" id="cards-${p.key}"></div>
     <section>
-      <h2>Günlük Takvim</h2>
+      <details class="cal-det" ${calOpenAttr()}>
+      <summary><h2>Günlük Takvim</h2></summary>
       <div class="cal-bar" id="cal-bar-${p.key}"></div>
       <div class="cards cal-cards" id="cal-cards-${p.key}"></div>
       <div class="cal-grid" id="cal-grid-${p.key}"></div>
       <div class="cal-hint">Gün = işlemin kapandığı gün (UTC). Hücrede toplam ${p.rMode ? "R" : "K/Z (USDT)"} ve işlem sayısı var; bir güne tıklayınca o günün işlemleri, özetleri ve grafikleri açılır. Sağdaki sütun haftalık toplamdır.</div>
       <div id="cal-day-${p.key}"></div>
+      </details>
     </section>
     <section>
       <h2>Coin Bazlı Performans</h2>
@@ -943,6 +951,17 @@ function renderOpenPositions(p, account) {
 // ---------------------------------------------------------------------------
 // Gunluk takvim: kapanan islemler, kapanis gunu (UTC) bazinda. Gune tiklayinca o gunun islemleri + grafik.
 // ---------------------------------------------------------------------------
+// Takvim bolumu acik/kapali tercihi (tum profiller icin tek; tarayicida hatirlanir)
+function calOpenAttr() {
+  try { return localStorage.getItem("hb-cal-open") === "0" ? "" : "open"; } catch (e) { return "open"; }
+}
+document.addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (!d || !d.classList || !d.classList.contains("cal-det")) return;
+  try { localStorage.setItem("hb-cal-open", d.open ? "1" : "0"); } catch (e2) { /* gizli mod vb. */ }
+  document.querySelectorAll(".cal-det").forEach(o => { if (o.open !== d.open) o.open = d.open; });   // tum profillerde ayni
+}, true);
+
 const CAL_STATE = {};   // p.key -> { ym: "YYYY-MM", day: "YYYY-MM-DD" | null }
 const TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const TR_WD = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
