@@ -184,6 +184,44 @@
   .cm-why .ok { color: var(--green); }
   .cm-why .warn { color: #d29922; }
   .cm-why .sub { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
+  .cm-why .why-sum { font-size: 13px; line-height: 1.6; margin: 0 0 8px; padding: 9px 12px; background: #0e141c; border: 1px solid var(--panel-border); border-radius: 8px; }
+  .why-det > summary, .ct-det > summary { cursor: pointer; color: var(--accent); font-size: 12px; padding: 4px 0; }
+  .why-det[open] > summary { margin-bottom: 6px; }
+  /* Gunluk takvim */
+  .cal-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .cal-title { font-weight: 600; font-size: 14px; min-width: 130px; text-align: center; }
+  .cal-nav:disabled { opacity: .35; cursor: default; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(54px, .9fr); gap: 4px; margin-bottom: 4px; }
+  .cal-h { color: var(--muted); font-size: 11px; text-align: center; padding: 2px 0 4px; }
+  .cal-cell { min-height: 60px; border: 1px solid var(--panel-border); border-radius: 6px; padding: 4px 5px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .cal-cell { overflow: hidden; }
+  .cal-cards { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .cal-cards .card { padding: 10px 12px; }
+  .cal-cell .cd { color: var(--muted); font-size: 10px; }
+  .cal-cell .cv { font-size: 12.5px; font-weight: 600; }
+  .cal-cell .cn { color: var(--muted); font-size: 9.5px; line-height: 1.2; }
+  .cal-cell[data-day] { cursor: pointer; }
+  .cal-cell[data-day]:hover { border-color: var(--accent); }
+  .cal-pad { border-color: transparent; }
+  .cal-today { box-shadow: inset 0 0 0 1px var(--accent); }
+  .cal-cell.cal-sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cal-wk { background: #0e141c; align-items: center; justify-content: center; text-align: center; }
+  .cal-hint { color: var(--muted); font-size: 11.5px; margin: 6px 0 0; line-height: 1.5; }
+  .card .cnote { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .cal-day { margin-top: 14px; border-top: 1px solid var(--panel-border); padding-top: 12px; }
+  .cal-day h3 { font-size: 13.5px; margin: 0 0 4px; }
+  .cal-day .cal-dsum { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .cal-trade { border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+  .ct-top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; }
+  .ct-sum { font-size: 12.5px; line-height: 1.55; margin-top: 6px; }
+  .ct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .ct-grid b { display: block; color: var(--text); font-weight: 500; }
+  @media (max-width: 560px) {
+    .cal-cell { min-height: 50px; padding: 3px; }
+    .cal-cell .cv { font-size: 11px; }
+    .cal-cell .cn { font-size: 9px; }
+    .cal-cell .cv .u { display: none; }
+  }
   tr.low-n { opacity: .55; }
   .n-warn {
     display: inline-block; font-size: 9.5px; color: var(--muted); border: 1px solid var(--panel-border);
@@ -379,6 +417,14 @@ function renderSymbolStats(p, account) {
 function buildProfileSkeleton(p) {
   return `
     <div class="cards" id="cards-${p.key}"></div>
+    <section>
+      <h2>Günlük Takvim</h2>
+      <div class="cal-bar" id="cal-bar-${p.key}"></div>
+      <div class="cards cal-cards" id="cal-cards-${p.key}"></div>
+      <div class="cal-grid" id="cal-grid-${p.key}"></div>
+      <div class="cal-hint">Gün = işlemin kapandığı gün (UTC). Hücrede toplam ${p.rMode ? "R" : "K/Z (USDT)"} ve işlem sayısı var; bir güne tıklayınca o günün işlemleri, özetleri ve grafikleri açılır. Sağdaki sütun haftalık toplamdır.</div>
+      <div id="cal-day-${p.key}"></div>
+    </section>
     <section>
       <h2>Coin Bazlı Performans</h2>
       <div style="color:var(--muted);font-size:11px;margin-bottom:8px;">
@@ -666,7 +712,21 @@ function buildWhyHtml({ ctx, t, lv, dist, rr, ex, sgn, isBuy }) {
     : (verified
       ? `Bu gerekçe, işlemin açıldığı andaki mumlarda botla aynı dedektör kodu yeniden çalıştırılarak üretildi; bulunan TP ve stop kayıtlı değerlerle eşleşti. Grafikteki altın çizgi dalga 0→1→2'dir.`
       : `Kayıtlı giriş/TP/stop ve parametre setinden türetildi; dedektör kurulumu yeniden bulunamadığı için dalga noktaları ve iç yapı/trend ayrıntıları yok.${lv.slApprox ? " (Bu eski kayıttaki stop yaklaşıktır.)" : ""}`);
-  return head(badge) + `<ol>${steps.map(s => `<li>${s}</li>`).join("")}</ol><div class="sub">${sub}</div>`;
+  // Ozet (en ustte) + adim adim ayrinti (acilir)
+  const stopPct = Math.abs(t.entry - lv.sl) / t.entry * 100;
+  let lead;
+  if (verified) {
+    const s = ex.setup;
+    const trend = ex.htf
+      ? ((ex.htf.close > ex.htf.sma) === isBuy ? `üst zaman dilimi (${ex.htf.tf}) trendi yönle uyumlu` : `üst trend yönle çelişiyor`)
+      : "üst trend verisi yok";
+    lead = `Dalga 1 %${fmt(ex.wave1Pct, 1)} hareket etti, dalga 2 bunun %${fmt(s.retracePct, 1)}'ini geri aldı; ${trend}.`;
+  } else {
+    lead = `Dalga noktaları yeniden bulunamadı; seviyeler kayıtlı TP/stop'tan türetildi.`;
+  }
+  const summary = `${lead} ${t.side} girişi ${px(t.entry)}, stop ${px(lv.sl)} (girişe %${fmt(stopPct, 2)} uzak), hedef ${px(lv.tp)}; risk:ödül 1:${fmt(rr, 2)}. <b>Sonuç:</b> ${outcomeInfo(t).text}.`;
+  return head(badge) + `<div class="why-sum"><b>Özet:</b> ${summary}</div>`
+    + `<details class="why-det"><summary>Ayrıntılı gerekçe — ${steps.length} adım</summary><ol>${steps.map(s => `<li>${s}</li>`).join("")}</ol><div class="sub">${sub}</div></details>`;
 }
 
 // ctx: { trade, isOpen, tf, history (tum kayitlar, kismi kar aramak icin), beR, ptR, strategy, rMode, htfShift }
@@ -879,6 +939,220 @@ function renderOpenPositions(p, account) {
     </table>
   `;
 }
+
+// ---------------------------------------------------------------------------
+// Gunluk takvim: kapanan islemler, kapanis gunu (UTC) bazinda. Gune tiklayinca o gunun islemleri + grafik.
+// ---------------------------------------------------------------------------
+const CAL_STATE = {};   // p.key -> { ym: "YYYY-MM", day: "YYYY-MM-DD" | null }
+const TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const TR_WD = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+
+function calDays(account) {
+  const days = {};
+  for (const t of (account.history || [])) {
+    if (t.result !== "TP" && t.result !== "SL") continue;      // PARTIAL_TP tamamlanmis islem degil
+    const k = (t.close_time || "").slice(0, 10);
+    if (!k) continue;
+    const d = days[k] || (days[k] = { n: 0, wins: 0, pnl: 0, r: 0, trades: [] });
+    d.n += 1; d.pnl += t.pnl || 0; d.r += t.r_multiple || 0;
+    if (t.pnl > 0) d.wins += 1;
+    d.trades.push(t);
+  }
+  return days;
+}
+const calVal = (p, d) => (p.rMode ? d.r : d.pnl);
+function calFmt(p, v) {
+  const a = Math.abs(v);
+  const sg = (p.rMode ? a < 0.05 : a < 0.5) ? "" : (v > 0 ? "+" : "−");   // 0,0'a yuvarlanan deger isaretsiz
+  if (p.rMode) return `${sg}${fmt(a, a >= 10 ? 0 : 1)}<span class="u">R</span>`;   // 10R ve ustu tam sayi (dar hucreye sigsin)
+  return a >= 1000 ? `${sg}${fmt(a / 1000, 1)}k` : `${sg}${fmt(a, 0)}`;
+}
+function calBg(v, maxAbs) {
+  if (!v) return "rgba(139,152,165,.08)";
+  const a = (0.12 + 0.28 * Math.min(1, Math.abs(v) / (maxAbs || 1))).toFixed(2);
+  return v > 0 ? `rgba(63,185,80,${a})` : `rgba(248,81,73,${a})`;
+}
+
+// Bir islemin sonucu: etiket, renk sinifi ve duz Turkce cumle (takvim ozetinde ve "Karar gerekcesi" ozetinde ortak).
+function outcomeInfo(t) {
+  if (!t || (t.result !== "TP" && t.result !== "SL")) return { label: "AÇIK", cls: "", text: "işlem hâlâ açık" };
+  const R = t.r_multiple != null ? `${t.r_multiple >= 0 ? "+" : ""}${fmt(t.r_multiple, 2)}R` : "";
+  if (t.result === "TP") {
+    return t.partial_taken
+      ? { label: "KAZANÇ", cls: "pos", text: `yarısı kısmi kârla satıldı, kalanı hedefe (TP) ulaştı (${R})` }
+      : { label: "KAZANÇ", cls: "pos", text: `hedefe (TP) ulaştı (${R})` };
+  }
+  if (t.pnl > 0) {
+    return t.partial_taken
+      ? { label: "KAZANÇ", cls: "pos", text: `kısmi kâr alındı, kalan kısım takip eden stopta kârla kapandı (${R})` }
+      : { label: "KAZANÇ", cls: "pos", text: `stop kâra çekilmişti, kârla kapandı (${R})` };
+  }
+  if (t.pnl === 0 || Math.abs(t.pnl) < 0.005) return { label: "BAŞABAŞ", cls: "", text: "stop girişe çekilmişti, başabaş kapandı (0R)" };
+  return { label: "KAYIP", cls: "neg", text: `stopa değdi, zararla kapandı (${R})` };
+}
+
+function durText(a, b) {
+  const m = Math.max(0, Math.round((new Date(b) - new Date(a)) / 60000));
+  if (m < 60) return `${m} dk`;
+  if (m < 48 * 60) return `${Math.floor(m / 60)} sa ${m % 60} dk`;
+  return `${Math.floor(m / 1440)} gün ${Math.floor((m % 1440) / 60)} sa`;
+}
+
+// Tek cumlelik islem ozeti (tum profillerde, eldeki kayit alanlarindan).
+function tradeSummary(t) {
+  const o = outcomeInfo(t);
+  let plan = "";
+  if (t.tp != null && t.initial_sl != null && t.entry != null) {
+    const risk = Math.abs(t.entry - t.initial_sl);
+    if (risk > 0) plan = ` Plan: hedef +${fmt(Math.abs(t.tp - t.entry) / risk, 2)}R, stop −1R.`;
+  }
+  const dir = t.side === "BUY" ? "Alış" : "Satış";
+  return `${dir}, ${fmt(t.entry, 4)} fiyatından girildi; ${o.text}. ${durText(t.open_time, t.close_time)} sürdü.${plan}`;
+}
+
+function renderCalendar(p, account) {
+  const gridEl = document.getElementById(`cal-grid-${p.key}`);
+  if (!gridEl) return;
+  const days = calDays(account);
+  const keys = Object.keys(days).sort();
+  const st = CAL_STATE[p.key] || (CAL_STATE[p.key] = { ym: null, day: null });
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const nowYm = todayKey.slice(0, 7);
+  if (!st.ym) st.ym = nowYm;
+  const firstYm = keys.length ? keys[0].slice(0, 7) : nowYm;
+  if (st.ym < firstYm) st.ym = firstYm;
+  if (st.ym > nowYm) st.ym = nowYm;
+  const [Y, M] = st.ym.split("-").map(Number);
+
+  document.getElementById(`cal-bar-${p.key}`).innerHTML = `
+    <button type="button" class="hist-toggle-btn cal-nav" data-key="${p.key}" data-dir="-1" aria-label="Önceki ay" ${st.ym <= firstYm ? "disabled" : ""}>‹</button>
+    <span class="cal-title">${TR_MONTHS[M - 1]} ${Y}</span>
+    <button type="button" class="hist-toggle-btn cal-nav" data-key="${p.key}" data-dir="1" aria-label="Sonraki ay" ${st.ym >= nowYm ? "disabled" : ""}>›</button>`;
+
+  // ay ozeti
+  const mkeys = keys.filter(k => k.startsWith(st.ym));
+  let n = 0, wins = 0, pnl = 0, r = 0, pos = 0, neg = 0, maxAbs = 0;
+  for (const k of mkeys) {
+    const d = days[k];
+    n += d.n; wins += d.wins; pnl += d.pnl; r += d.r;
+    const v = calVal(p, d);
+    if (v > 0) pos += 1; else if (v < 0) neg += 1;
+    maxAbs = Math.max(maxAbs, Math.abs(v));
+  }
+  const mainV = p.rMode ? r : pnl;
+  const sg = (v, dg) => `${v >= 0 ? "+" : ""}${fmt(v, dg)}`;
+  const cards = [
+    { label: "Ay toplamı", value: p.rMode ? `${sg(r, 2)}R` : `${sg(pnl, 2)} USDT`, cls: pnlClass(mainV),
+      note: p.rMode ? `${sg(pnl, 2)} USDT` : `${sg(r, 2)}R` },
+    { label: "Kapanan işlem", value: n },
+    { label: "Kazanma oranı", value: n ? `%${fmt(100 * wins / n, 1)}` : "-" },
+    { label: "Artı / eksi gün", value: `${pos} / ${neg}` },
+    { label: "Ort. R / işlem", value: n ? `${r / n >= 0 ? "+" : ""}${fmt(r / n, 3)}R` : "-", cls: n ? pnlClass(r) : "" },
+  ];
+  document.getElementById(`cal-cards-${p.key}`).innerHTML = cards.map(c => `
+    <div class="card"><div class="label">${c.label}</div><div class="value ${c.cls || ""}">${c.value}</div>${c.note ? `<div class="cnote">${c.note}</div>` : ""}</div>`).join("");
+
+  // izgara (Pazartesi baslangicli) + hafta sutunu
+  const wd = (new Date(Date.UTC(Y, M - 1, 1)).getUTCDay() + 6) % 7;
+  const dim = new Date(Date.UTC(Y, M, 0)).getUTCDate();
+  const weeks = Math.ceil((wd + dim) / 7);
+  let html = TR_WD.map(w => `<div class="cal-h">${w}</div>`).join("") + `<div class="cal-h">Hafta</div>`;
+  for (let wk = 0; wk < weeks; wk++) {
+    let wv = 0, wn = 0;
+    for (let i = 0; i < 7; i++) {
+      const dnum = wk * 7 + i - wd + 1;
+      if (dnum < 1 || dnum > dim) { html += `<div class="cal-cell cal-pad"></div>`; continue; }
+      const key = `${st.ym}-${String(dnum).padStart(2, "0")}`;
+      const d = days[key];
+      const cls = ["cal-cell", key === todayKey ? "cal-today" : "", key === st.day ? "cal-sel" : ""].join(" ");
+      if (!d) { html += `<div class="${cls}"><span class="cd">${dnum}</span></div>`; continue; }
+      const v = calVal(p, d); wv += v; wn += d.n;
+      html += `<div class="${cls}" data-key="${p.key}" data-day="${key}" role="button" tabindex="0" style="background:${calBg(v, maxAbs)}"
+        title="${key}: ${d.n} işlem, ${fmt(d.pnl, 2)} USDT, ${fmt(d.r, 2)}R">
+        <span class="cd">${dnum}</span><b class="cv ${pnlClass(v)}">${calFmt(p, v)}</b><span class="cn">${d.n} işlem</span></div>`;
+    }
+    html += `<div class="cal-cell cal-wk">${wn ? `<b class="cv ${pnlClass(wv)}">${calFmt(p, wv)}</b><span class="cn">${wn} işlem</span>` : `<span class="cd">-</span>`}</div>`;
+  }
+  gridEl.innerHTML = html;
+
+  // secili gunun islemleri
+  const dayEl = document.getElementById(`cal-day-${p.key}`);
+  if (st.day && days[st.day] && st.day.startsWith(st.ym)) renderCalDay(p, account, st.day, days[st.day], dayEl);
+  else { st.day = st.day && days[st.day] ? st.day : null; dayEl.innerHTML = ""; }
+}
+
+function renderCalDay(p, account, dayKey, d, el) {
+  const scope = `cal-${p.key}`;
+  chartScope(scope);
+  const [Y, M, D] = dayKey.split("-").map(Number);
+  const trades = [...d.trades].sort((a, b) => a.close_time.localeCompare(b.close_time));
+  const sg = (v, dg) => `${v >= 0 ? "+" : ""}${fmt(v, dg)}`;
+  el.innerHTML = `
+    <div class="cal-day">
+      <h3>${D} ${TR_MONTHS[M - 1]} ${Y}</h3>
+      <div class="cal-dsum">${d.n} işlem · ${d.wins} kazanan · <span class="${pnlClass(d.r)}">${sg(d.r, 2)}R</span> · <span class="${pnlClass(d.pnl)}">${sg(d.pnl, 2)} USDT</span></div>
+      ${trades.map(t => {
+        const o = outcomeInfo(t);
+        const risk = t.initial_sl != null ? Math.abs(t.entry - t.initial_sl) : 0;
+        return `
+        <div class="cal-trade">
+          <div class="ct-top">
+            ${chartBtn(scope, { trade: t, isOpen: false, tf: p.tf, history: account.history || [], beR: 1.0, ptR: 1.5, strategy: p.strategy || "wave", rMode: !!p.rMode, htfShift: 0 })}
+            <b>${t.symbol}</b>
+            <span class="side-${t.side.toLowerCase()}">${t.side}</span>
+            <span class="${o.cls}">${o.label}</span>
+            <span class="${pnlClass(t.r_multiple)}">${sg(t.r_multiple || 0, 2)}R</span>
+            <span class="${pnlClass(t.pnl)}">${sg(t.pnl, 2)} USDT</span>
+            <span style="color:var(--muted);font-size:12px">${fmtTime(t.close_time).slice(11, 16)} UTC</span>
+          </div>
+          <div class="ct-sum">${tradeSummary(t)}</div>
+          <details class="ct-det">
+            <summary>Ayrıntılar</summary>
+            <div class="ct-grid">
+              <div>Giriş<b>${fmt(t.entry, 4)}</b></div>
+              <div>Çıkış<b>${fmt(t.exit, 4)}</b></div>
+              <div>Hedef (TP)<b>${t.tp != null ? fmt(t.tp, 4) + rTag(t.side, t.entry, t.tp, risk) : "-"}</b></div>
+              <div>Stop (ilk)<b>${t.initial_sl != null ? fmt(t.initial_sl, 4) + rTag(t.side, t.entry, t.initial_sl, risk) : "-"}</b></div>
+              <div>${p.rMode ? "Pozisyon büyüklüğü" : "Kaldıraç"}<b>${p.rMode ? (t.notional != null ? fmt(t.notional, 0) + " USDT" : "-") : fmt(t.leverage, 0) + "x"}</b></div>
+              <div>Kısmi kâr<b>${t.partial_taken ? "alındı" : "yok"}</b></div>
+              <div>Funding<b>${fmt(t.funding_paid || 0)} USDT</b></div>
+              <div>Açılış<b>${fmtTime(t.open_time)}</b></div>
+              <div>Kapanış<b>${fmtTime(t.close_time)}</b></div>
+            </div>
+          </details>
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+
+// takvim olaylari (ay oklari, gun secimi); tek delege dinleyici
+function calRerender(key) {
+  const p = PROFILES.find(x => x.key === key);
+  if (p && PROFILE_CACHE[key]) renderCalendar(p, PROFILE_CACHE[key]);
+}
+document.addEventListener("click", (e) => {
+  const nav = e.target.closest(".cal-nav");
+  if (nav && !nav.disabled) {
+    const st = CAL_STATE[nav.dataset.key]; if (!st) return;
+    let [y, m] = st.ym.split("-").map(Number);
+    m += Number(nav.dataset.dir);
+    if (m < 1) { m = 12; y -= 1; } else if (m > 12) { m = 1; y += 1; }
+    st.ym = `${y}-${String(m).padStart(2, "0")}`; st.day = null;
+    calRerender(nav.dataset.key);
+    return;
+  }
+  const cell = e.target.closest(".cal-cell[data-day]");
+  if (cell) {
+    const st = CAL_STATE[cell.dataset.key]; if (!st) return;
+    st.day = st.day === cell.dataset.day ? null : cell.dataset.day;
+    calRerender(cell.dataset.key);
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const cell = e.target.closest && e.target.closest(".cal-cell[data-day]");
+  if (cell) { e.preventDefault(); cell.click(); }
+});
 
 const HIST_STATE = {};       // p.key -> { coin: "__all__", showAll: false }
 const HIST_DEFAULT_LIMIT = 30;
@@ -1397,6 +1671,7 @@ async function loadProfile(p) {
   ]);
   PROFILE_CACHE[p.key] = account;
   renderCards(p, computeStats(account));
+  renderCalendar(p, account);
   renderSymbolStats(p, account);
   renderSideStats(p, account);
   renderOpenPositions(p, account);
