@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Siraya giren bir calisma, tetiklendigi andaki (eski) commit'i degil, EN GUNCEL main'i almali;
+          # yoksa onundeki calismanin state commit'iyle cakisip push'u reddediliyordu.
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
