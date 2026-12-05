@@ -1,5 +1,5 @@
 {
-  "balance": 9827.418291006015,
+  "balance": 9902.418291006015,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -292,6 +292,28 @@
       "close_time": "2026-12-04T23:18:19+00:00",
       "balance_after": 9827.4786,
       "signal_id": "PEOPLE/USDT:USDT|1795982400000"
+    },
+    {
+      "symbol": "ZEC/USDT:USDT",
+      "side": "SELL",
+      "result": "PARTIAL_TP",
+      "entry": 926.13,
+      "exit": 802.9697768621372,
+      "tp": 679.8095537242745,
+      "initial_sl": 1008.2368154252418,
+      "pnl": 75.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        3.0,
+        1.5,
+        0.5
+      ],
+      "leverage": 100.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-04T20:03:13+00:00",
+      "close_time": "2026-12-05T02:32:47+00:00",
+      "balance_after": 9902.4183,
+      "signal_id": "ZEC/USDT:USDT|1796400000000"
     }
   ],
   "open_positions": {
@@ -314,15 +336,15 @@
       "margin": 3.048825844380713,
       "last_funding_time": "2026-12-05T00:03:14+00:00",
       "funding_paid": -0.41873523540272356,
-      "last_price": 0.003691,
-      "unrealized_pnl": 67.7231,
-      "unrealized_r": 1.354,
+      "last_price": 0.003662,
+      "unrealized_pnl": 69.5865,
+      "unrealized_r": 1.392,
       "initial_sl": 0.005523168423221927,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": true,
       "partial_pnl_realized": 75.0,
-      "last_check_time": "2026-12-05T02:18:04+00:00",
+      "last_check_time": "2026-12-05T02:32:54+00:00",
       "signal_id": "PEOPLE/USDT:USDT|1795982400000"
     },
     "ZEC/USDT:USDT": {
@@ -330,9 +352,9 @@
       "side": "SELL",
       "entry": 926.13,
       "tp": 679.8095537242745,
-      "sl": 1008.2368154252418,
-      "risk_amount": 100.0,
-      "size": 1.2179256920645019,
+      "sl": 926.13,
+      "risk_amount": 50.0,
+      "size": 0.6089628460322509,
       "param_key": [
         3.0,
         1.5,
@@ -340,19 +362,19 @@
       ],
       "open_time": "2026-12-04T20:03:13+00:00",
       "leverage": 100.0,
-      "notional": 1127.9575211916972,
-      "margin": 11.279575211916972,
+      "notional": 563.9787605958486,
+      "margin": 5.639787605958486,
       "last_funding_time": "2026-12-04T20:03:13+00:00",
       "funding_paid": 0.0,
-      "last_price": 836.69,
-      "unrealized_pnl": 108.9313,
-      "unrealized_r": 1.089,
+      "last_price": 790.94,
+      "unrealized_pnl": 82.3257,
+      "unrealized_r": 1.647,
       "initial_sl": 1008.2368154252418,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-05T02:17:56+00:00",
+      "partial_tp_done": true,
+      "partial_pnl_realized": 75.0,
+      "last_check_time": "2026-12-05T02:32:47+00:00",
       "signal_id": "ZEC/USDT:USDT|1796400000000"
     },
     "BIGTIME/USDT:USDT": {
@@ -374,15 +396,15 @@
       "margin": 4.426789333356797,
       "last_funding_time": "2026-12-04T21:33:32+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.004522,
-      "unrealized_pnl": -17.3083,
-      "unrealized_r": -0.173,
+      "last_price": 0.004608,
+      "unrealized_pnl": -9.2186,
+      "unrealized_r": -0.092,
       "initial_sl": 0.00364292704901512,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-05T02:18:02+00:00",
+      "last_check_time": "2026-12-05T02:32:52+00:00",
       "signal_id": "BIGTIME/USDT:USDT|1796400000000"
     }
   }
