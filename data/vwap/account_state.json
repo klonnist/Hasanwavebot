@@ -1,5 +1,5 @@
 {
-  "balance": 19469.482358788267,
+  "balance": 19361.005086248642,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -61075,44 +61075,39 @@
       "open_time": "2026-12-05T15:46:05+00:00",
       "close_time": "2026-12-05T16:16:10+00:00",
       "balance_after": 19469.4824
-    }
-  ],
-  "open_positions": {
-    "ETH/USDT:USDT": {
+    },
+    {
       "symbol": "ETH/USDT:USDT",
       "side": "BUY",
       "entry": 1302.79,
+      "exit": 1274.5253788216203,
       "tp": 1405.3211381497165,
-      "sl": 1274.5253788216203,
-      "risk_amount": 108.47727253962529,
-      "size": 3.837917085639282,
+      "initial_sl": 1274.5253788216203,
+      "result": "SL",
+      "pnl": -108.4773,
+      "final_leg_pnl": -108.4773,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         0.5,
         0.5
       ],
-      "open_time": "2026-12-05T15:16:01+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-05T15:16:01+00:00",
       "funding_paid": 0.0,
-      "last_price": 1287.6,
-      "unrealized_pnl": -58.298,
-      "unrealized_r": -0.537,
-      "initial_sl": 1274.5253788216203,
-      "initial_risk_amount": 108.47727253962529,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-05T16:31:12+00:00"
-    },
+      "open_time": "2026-12-05T15:16:01+00:00",
+      "close_time": "2026-12-05T16:46:03+00:00",
+      "balance_after": 19361.0051
+    }
+  ],
+  "open_positions": {
     "XRP/USDT:USDT": {
       "symbol": "XRP/USDT:USDT",
       "side": "BUY",
       "entry": 0.7132,
       "tp": 0.8065542755577316,
-      "sl": 0.7041728247573846,
+      "sl": 0.7132,
       "risk_amount": 63.286422059838166,
       "size": 7010.6561974200795,
       "param_key": [
@@ -61126,15 +61121,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-05T16:16:08+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.7116,
-      "unrealized_pnl": -11.217,
-      "unrealized_r": -0.177,
+      "last_price": 0.7168,
+      "unrealized_pnl": 25.2384,
+      "unrealized_r": 0.399,
       "initial_sl": 0.7041728247573846,
       "initial_risk_amount": 63.286422059838166,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-05T16:31:14+00:00"
+      "last_check_time": "2026-12-05T16:46:05+00:00"
     },
     "NEAR/USDT:USDT": {
       "symbol": "NEAR/USDT:USDT",
@@ -61155,15 +61150,44 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-05T16:16:10+00:00",
       "funding_paid": 0.0,
-      "last_price": 2.559,
-      "unrealized_pnl": -40.6977,
-      "unrealized_r": -0.395,
+      "last_price": 2.604,
+      "unrealized_pnl": 46.5116,
+      "unrealized_r": 0.452,
       "initial_sl": 2.526867878338299,
       "initial_risk_amount": 102.96922802655212,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-05T16:31:16+00:00"
+      "last_check_time": "2026-12-05T16:46:08+00:00"
+    },
+    "SOL/USDT:USDT": {
+      "symbol": "SOL/USDT:USDT",
+      "side": "BUY",
+      "entry": 54.87,
+      "tp": 60.75236149277655,
+      "sl": 54.00317472882312,
+      "risk_amount": 78.98899864925085,
+      "size": 91.12447603426281,
+      "param_key": [
+        2.5,
+        0.75,
+        0.5
+      ],
+      "open_time": "2026-12-05T16:46:03+00:00",
+      "leverage": 10.0,
+      "notional": 5000.0,
+      "margin": 500.0,
+      "last_funding_time": "2026-12-05T16:46:03+00:00",
+      "funding_paid": 0.0,
+      "last_price": 54.87,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 54.00317472882312,
+      "initial_risk_amount": 78.98899864925085,
+      "breakeven_done": false,
+      "partial_tp_done": false,
+      "partial_pnl_realized": 0.0,
+      "last_check_time": ""
     }
   }
 }
