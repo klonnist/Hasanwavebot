@@ -53,6 +53,12 @@
   };
   const fmt = (v, d = 2) => (isNum(v) ? nf(d).format(v).replace('-', '−') : '—');
   const signed = (v, d = 2, suf = '') => (isNum(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(d).format(Math.abs(v)) + suf : '—');
+  // Giriş fiyatından % uzaklık (lehe + / aleyhe −): stop ve hedef hücrelerinin yanına küçük gri etiket.
+  const pctTag = (side, entry, level) => {
+    if (!isNum(entry) || !isNum(level) || entry === 0) return null;
+    const p = ((level - entry) / entry) * 100 * (side === 'BUY' ? 1 : -1);
+    return h('span', { class: 'muted small' }, ' (' + (p > 0 ? '+' : p < 0 ? '−' : '') + '%' + nf(2).format(Math.abs(p)) + ')');
+  };
   const pnlCls = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
   function priceFmt(v) {
     if (!isNum(v)) return '—';
@@ -135,8 +141,8 @@
               h('td', null, isNum(sigTime) ? fmtTime(sigTime) : '—'),
               h('td', null, fmtTime(p.open_time)),
               h('td', { class: 'num' }, priceFmt(p.entry)),
-              h('td', { class: 'num' }, priceFmt(p.sl)),
-              h('td', { class: 'num' }, priceFmt(p.tp)),
+              h('td', { class: 'num' }, priceFmt(p.sl), pctTag(p.side, p.entry, p.sl)),
+              h('td', { class: 'num' }, priceFmt(p.tp), pctTag(p.side, p.entry, p.tp)),
               h('td', { class: 'num' }, priceFmt(p.last_price)),
               h('td', { class: 'num ' + pnlCls(p.unrealized_pnl) }, signed(p.unrealized_pnl, 2) + ' (' + signed(p.unrealized_r, 2, 'R') + ')'),
               h('td', null, p.partial_tp_done ? h('span', { class: 'tag part' }, 'TP1 alındı · stop girişte') : 'Pozisyonda')
@@ -366,8 +372,8 @@
             h('td', null, sideTag(t.side)),
             h('td', null, fmtTime(t.entryTime)),
             h('td', { class: 'num' }, priceFmt(t.entryPrice)),
-            h('td', { class: 'num' }, priceFmt(t.sl)),
-            h('td', { class: 'num' }, priceFmt(t.tp2)),
+            h('td', { class: 'num' }, priceFmt(t.sl), pctTag(t.side, t.entryPrice, t.sl)),
+            h('td', { class: 'num' }, priceFmt(t.tp2), pctTag(t.side, t.entryPrice, t.tp2)),
             h('td', null, fmtTime(t.exitTime)),
             h('td', { class: 'num' }, priceFmt(t.exitPrice)),
             h('td', null, resultText(t.result)),
