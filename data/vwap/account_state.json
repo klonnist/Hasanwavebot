@@ -1,5 +1,5 @@
 {
-  "balance": 20489.99666802972,
+  "balance": 20481.858115850726,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -62224,44 +62224,63 @@
       "open_time": "2026-12-06T13:31:16+00:00",
       "close_time": "2026-12-06T16:16:12+00:00",
       "balance_after": 20489.9967
-    }
-  ],
-  "open_positions": {
-    "ETHFI/USDT:USDT": {
-      "symbol": "ETHFI/USDT:USDT",
-      "side": "BUY",
-      "entry": 0.3778,
-      "tp": 0.3913269539333549,
-      "sl": 0.3824795214250277,
-      "risk_amount": 20.643733126114785,
-      "size": 6617.257808364214,
+    },
+    {
+      "symbol": "SOL/USDT:USDT",
+      "side": "SELL",
+      "entry": 62.16,
+      "exit": 62.646142816025,
+      "tp": 61.06642099780194,
+      "initial_sl": 62.646142816025,
+      "result": "SL",
+      "pnl": -39.1042,
+      "final_leg_pnl": -39.1042,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         0.75,
         0.5
       ],
-      "open_time": "2026-12-06T15:31:22+00:00",
       "leverage": 10.0,
-      "notional": 2500.0,
-      "margin": 250.0,
-      "last_funding_time": "2026-12-06T15:31:22+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.383,
-      "unrealized_pnl": 34.4097,
-      "unrealized_r": 1.667,
-      "initial_sl": 0.37468031904998156,
-      "initial_risk_amount": 41.28746625222957,
-      "breakeven_done": true,
-      "partial_tp_done": true,
-      "partial_pnl_realized": 30.965599689172176,
-      "last_check_time": "2026-12-06T16:16:11+00:00"
+      "open_time": "2026-12-06T16:16:08+00:00",
+      "close_time": "2026-12-06T16:31:17+00:00",
+      "balance_after": 20450.8925
     },
+    {
+      "symbol": "ETHFI/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.3778,
+      "exit": 0.3824795214250277,
+      "tp": 0.3913269539333549,
+      "initial_sl": 0.37468031904998156,
+      "result": "SL",
+      "pnl": 61.9312,
+      "final_leg_pnl": 30.9656,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        0.75,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-06T15:31:22+00:00",
+      "close_time": "2026-12-06T16:31:18+00:00",
+      "balance_after": 20481.8581
+    }
+  ],
+  "open_positions": {
     "BTC/USDT:USDT": {
       "symbol": "BTC/USDT:USDT",
       "side": "BUY",
       "entry": 46415.2,
       "tp": 47767.809730907575,
-      "sl": 45952.62110935695,
+      "sl": 46415.2,
       "risk_amount": 49.830539418449796,
       "size": 0.10772333201192713,
       "param_key": [
@@ -62275,44 +62294,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-06T16:01:19+00:00",
       "funding_paid": 0.0,
-      "last_price": 46555.0,
-      "unrealized_pnl": 15.0597,
-      "unrealized_r": 0.302,
+      "last_price": 46829.9,
+      "unrealized_pnl": 44.6729,
+      "unrealized_r": 0.896,
       "initial_sl": 45952.62110935695,
       "initial_risk_amount": 49.830539418449796,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-06T16:16:07+00:00"
-    },
-    "SOL/USDT:USDT": {
-      "symbol": "SOL/USDT:USDT",
-      "side": "SELL",
-      "entry": 62.16,
-      "tp": 61.06642099780194,
-      "sl": 62.646142816025,
-      "risk_amount": 39.10415186816292,
-      "size": 80.43758043758044,
-      "param_key": [
-        1.5,
-        0.75,
-        0.5
-      ],
-      "open_time": "2026-12-06T16:16:08+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-06T16:16:08+00:00",
-      "funding_paid": 0.0,
-      "last_price": 62.16,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 62.646142816025,
-      "initial_risk_amount": 39.10415186816292,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "last_check_time": "2026-12-06T16:31:16+00:00"
     }
   }
 }
