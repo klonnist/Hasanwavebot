@@ -213,6 +213,7 @@
   .cal-cell.cal-sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .cal-wk { background: #0e141c; align-items: center; justify-content: center; text-align: center; }
   .cal-hint { color: var(--muted); font-size: 11.5px; margin: 6px 0 0; line-height: 1.5; }
+  .cap-input { width: 100%; background: #0e141c; border: 1px solid var(--panel-border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 15px; margin-top: 4px; }
   .card .cnote { color: var(--muted); font-size: 11px; margin-top: 3px; }
   .cal-day { margin-top: 14px; border-top: 1px solid var(--panel-border); padding-top: 12px; }
   .cal-day h3 { font-size: 13.5px; margin: 0 0 4px; }
@@ -300,6 +301,7 @@ function computeStats(account) {
     funding_total: fundingTotal,
     // Efektif kaldirac = acik pozisyonlarin toplam buyuklugu / bakiye (sabit risk
     // modunda "kaldirac" alani sadece teminat muhasebesi icin, gercek maruziyet bu).
+    lev: levStats(account),
     effective_leverage: account.balance > 0
       ? openPositions.reduce((s, p) => s + (p.notional || 0), 0) / account.balance : 0,
   };
@@ -472,6 +474,55 @@ function buildProfileSkeleton(p) {
   `;
 }
 
+// Gerekli kaldirac (sabit risk profilleri): pozisyon buyuklugu / sermaye. Sermaye tarayicida saklanir (varsayilan 10.000 = sanal hesap).
+const LEV_TIERS = [1, 2, 3, 5, 10, 20, 25, 50, 100];
+function getCapital() {
+  try { const v = Number(localStorage.getItem("hb-capital")); if (v > 0) return v; } catch (e) { /* gizli mod */ }
+  return 10000;
+}
+let CAPITAL = getCapital();
+function levTier(notional) {
+  const x = notional / CAPITAL;
+  for (const t of LEV_TIERS) if (x <= t) return t;
+  return null;
+}
+function levText(notional) { const t = levTier(notional); return t ? `${t}x` : ">100x"; }
+function levCell(notional) {
+  if (!(notional > 0)) return "-";
+  return `<span title="pozisyon ÷ sermaye = ${fmt(notional / CAPITAL, 2)}x (sermaye ${fmt(CAPITAL, 0)} USDT)">${levText(notional)}</span>`;
+}
+// Tek islemde en buyuk pozisyon ve ayni anda acik pozisyonlarin en yuksek toplami (kaydedilmis acilis buyuklukleriyle).
+function levStats(account) {
+  const hist = (account.history || []).filter(t => (t.result === "TP" || t.result === "SL") && t.notional);
+  const open = Object.values(account.open_positions || {}).filter(o => o.notional);
+  let single = 0;
+  for (const t of hist) single = Math.max(single, t.notional);
+  for (const o of open) single = Math.max(single, o.notional);
+  const ev = [];
+  for (const t of hist) { ev.push([Date.parse(t.open_time), t.notional]); ev.push([Date.parse(t.close_time), -t.notional]); }
+  for (const o of open) ev.push([Date.parse(o.open_time), o.notional]);
+  ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let cur = 0, peak = 0;
+  for (const e of ev) { cur += e[1]; peak = Math.max(peak, cur); }
+  return { single, peak };
+}
+document.addEventListener("change", (e) => {
+  const inp = e.target.closest && e.target.closest(".cap-input");
+  if (!inp) return;
+  const v = Number(inp.value);
+  if (!(v > 0)) { inp.value = CAPITAL; return; }
+  CAPITAL = v;
+  try { localStorage.setItem("hb-capital", String(v)); } catch (e2) { /* gizli mod */ }
+  for (const p of PROFILES) {
+    const acc = PROFILE_CACHE[p.key];
+    if (!acc) continue;
+    renderCards(p, computeStats(acc));
+    renderOpenPositions(p, acc);
+    renderHistory(p, acc);
+    calRerender(p.key);
+  }
+});
+
 function renderCards(p, stats) {
   const cards = [
     { label: "Bakiye", value: `${fmt(stats.balance)} USDT` },
@@ -490,12 +541,16 @@ function renderCards(p, stats) {
       { label: "Ort. R / İşlem", value: `${stats.avg_r >= 0 ? "+" : ""}${fmt(stats.avg_r, 3)}R`, cls: pnlClass(stats.avg_r) },
       { label: "Profit Factor", value: stats.profit_factor === null ? "-" : fmt(stats.profit_factor, 2) },
       { label: "Efektif Kaldıraç", value: `${fmt(stats.effective_leverage, 2)}x` },
+      { label: "Gerekli kaldıraç · tek işlem (maks)", value: levText(stats.lev.single), note: `pozisyon ${fmt(stats.lev.single, 0)} USDT = sermayenin ${fmt(stats.lev.single / CAPITAL, 2)} katı` },
+      { label: "Gerekli kaldıraç · aynı anda toplam (maks)", value: levText(stats.lev.peak), note: `en yüksek toplam pozisyon ${fmt(stats.lev.peak, 0)} USDT = ${fmt(stats.lev.peak / CAPITAL, 2)} kat` },
+      { label: "Sermayem (USDT)", html: `<input type="number" class="cap-input" min="1" step="100" value="${CAPITAL}" aria-label="Sermaye (USDT)">`, note: "kaldıraç = pozisyon ÷ sermaye; kendi sermayeni yaz" },
     );
   }
   document.getElementById(`cards-${p.key}`).innerHTML = cards.map(c => `
     <div class="card">
       <div class="label">${c.label}</div>
-      <div class="value ${c.cls || ""}">${c.value}</div>
+      <div class="value ${c.cls || ""}">${c.html || c.value}</div>
+      ${c.note ? `<div class="cnote">${c.note}</div>` : ""}
     </div>
   `).join("");
 }
@@ -917,7 +972,7 @@ function renderOpenPositions(p, account) {
     <table>
       <thead><tr>
         <th></th><th>Sembol</th><th>Yön</th><th>Giriş</th><th>Anlık Fiyat</th><th>Anlık K/Z</th><th>Anlık R</th>
-        <th>TP</th><th>SL</th><th>Durum</th>${p.rMode ? "<th>Pozisyon (USDT)</th>" : "<th>Kaldıraç</th><th>Margin (USDT)</th>"}<th>Risk (USDT)</th><th>Funding</th><th>Açılış</th>
+        <th>TP</th><th>SL</th><th>Durum</th>${p.rMode ? "<th>Pozisyon (USDT)</th><th>Kaldıraç</th>" : "<th>Kaldıraç</th><th>Margin (USDT)</th>"}<th>Risk (USDT)</th><th>Funding</th><th>Açılış</th>
       </tr></thead>
       <tbody>
         ${positions.map(pos => `
@@ -936,7 +991,7 @@ function renderOpenPositions(p, account) {
               <span class="badge ${pos.partial_tp_done ? "on" : ""}">kısmi+trail</span>
             </td>
             ${p.rMode
-              ? `<td>${fmt(pos.notional, 0)}</td>`
+              ? `<td>${fmt(pos.notional, 0)}</td><td>${levCell(pos.notional)}</td>`
               : `<td>${fmt(pos.leverage, 0)}x</td><td>${fmt(pos.margin)}</td>`}
             <td>${fmt(pos.risk_amount)}</td>
             <td class="${pnlClass(-(pos.funding_paid || 0))}">${(pos.funding_paid || 0) > 0 ? "-" : "+"}${fmt(Math.abs(pos.funding_paid || 0))}</td>
@@ -1133,6 +1188,7 @@ function renderCalDay(p, account, dayKey, d, el) {
               <div>Hedef (TP)<b>${t.tp != null ? fmt(t.tp, 4) + rTag(t.side, t.entry, t.tp, risk) : "-"}</b></div>
               <div>Stop (ilk)<b>${t.initial_sl != null ? fmt(t.initial_sl, 4) + rTag(t.side, t.entry, t.initial_sl, risk) : "-"}</b></div>
               <div>${p.rMode ? "Pozisyon büyüklüğü" : "Kaldıraç"}<b>${p.rMode ? (t.notional != null ? fmt(t.notional, 0) + " USDT" : "-") : fmt(t.leverage, 0) + "x"}</b></div>
+              ${p.rMode ? `<div>Gerekli kaldıraç<b>${levCell(t.notional)}</b></div>` : ""}
               <div>Kısmi kâr<b>${t.partial_taken ? "alındı" : "yok"}</b></div>
               <div>Funding<b>${fmt(t.funding_paid || 0)} USDT</b></div>
               <div>Açılış<b>${fmtTime(t.open_time)}</b></div>
@@ -1214,7 +1270,7 @@ function renderHistory(p, account) {
   el.innerHTML = `
     <table>
       <thead><tr>
-        <th></th><th>Sembol</th><th>Yön</th><th>Sonuç</th><th>Giriş</th><th>Çıkış</th><th>TP</th><th>SL (ilk)</th><th>${p.rMode ? "Pozisyon (USDT)" : "Kaldıraç"}</th><th>K/Z (USDT)</th><th>Funding</th><th>R</th><th>Kapanış</th>
+        <th></th><th>Sembol</th><th>Yön</th><th>Sonuç</th><th>Giriş</th><th>Çıkış</th><th>TP</th><th>SL (ilk)</th><th>${p.rMode ? "Pozisyon (USDT)</th><th>Kaldıraç" : "Kaldıraç"}</th><th>K/Z (USDT)</th><th>Funding</th><th>R</th><th>Kapanış</th>
       </tr></thead>
       <tbody>
         ${history.map(t => {
@@ -1238,7 +1294,7 @@ function renderHistory(p, account) {
             <td>${fmt(t.entry, 4)}</td>
             <td>${fmt(t.exit, 4)}</td>
             ${tpSlCells(t)}
-            <td>${p.rMode ? (t.notional != null ? fmt(t.notional, 0) : "-") : `${fmt(t.leverage, 0)}x`}</td>
+            <td>${p.rMode ? (t.notional != null ? fmt(t.notional, 0) : "-") : `${fmt(t.leverage, 0)}x`}</td>${p.rMode ? `<td>${levCell(t.notional)}</td>` : ""}
             <td class="${pnlClass(t.pnl)}">${t.pnl >= 0 ? "+" : ""}${fmt(t.pnl)}${t.partial_taken ? " *" : ""}</td>
             <td class="${pnlClass(-(t.funding_paid || 0))}">${(t.funding_paid || 0) > 0 ? "-" : "+"}${fmt(Math.abs(t.funding_paid || 0))}</td>
             <td class="${pnlClass(t.r_multiple)}">${fmt(t.r_multiple, 2)}</td>
