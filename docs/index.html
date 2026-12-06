@@ -524,7 +524,6 @@ function renderCards(p, stats) {
       { label: "Efektif Kaldıraç", value: `${fmt(stats.effective_leverage, 2)}x` },
       ...(stats.lev ? [
         { label: "Güvenli kaldıraç (tüm işlemler için)", value: `${stats.lev.min.L.tier}x`, note: `en geniş stop: ${stats.lev.min.sym.split("/")[0]} %${fmt(stats.lev.min.L.stopPct, 1)} → en fazla ≈${fmt(stats.lev.min.L.raw, 1)}x` },
-        { label: "Ortanca işlem için maks kaldıraç", value: `${stats.lev.median.L.tier}x`, note: `${stats.lev.n} işlemin ortancası (likidasyon stoptan önce gelmesin)` },
       ] : []),
     );
   }
@@ -584,9 +583,11 @@ document.addEventListener("click", (e) => {
 // Bir seviyenin (TP/SL) ilk riske (|giris - ilk stop|) gore R degeri, parantezli metin: " (+1,6R)". Risk bilinmiyorsa "".
 function rTag(side, entry, level, riskPrice) {
   if (level == null || entry == null || !riskPrice || riskPrice <= 0) return "";
-  const r = (level - entry) * (side === "BUY" ? 1 : -1) / riskPrice;
-  const v = Math.abs(r) < 0.005 ? 0 : r;
-  return ` (${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v), 2)}R)`;
+  const dir = side === "BUY" ? 1 : -1;
+  const r = (level - entry) * dir / riskPrice;
+  const pct = (level - entry) * dir / entry * 100;           // giristen % uzaklik (lehe + / aleyhe −)
+  const sg = (x) => (Math.abs(x) < 0.005 ? "" : x > 0 ? "+" : "−");
+  return ` (${sg(r)}${fmt(Math.abs(r), 2)}R · ${sg(pct)}%${fmt(Math.abs(pct), 2)})`;
 }
 
 // Kapanmis islem satiri icin TP / ilk SL hucreleri (R parantez icinde). Eski kayitlarda tp/initial_sl yoksa "-".
