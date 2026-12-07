@@ -1,5 +1,5 @@
 {
-  "balance": 20218.30958788074,
+  "balance": 20194.37244934706,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -65560,6 +65560,30 @@
       "open_time": "2026-12-07T19:01:35+00:00",
       "close_time": "2026-12-07T19:05:00+00:00",
       "balance_after": 20218.3096
+    },
+    {
+      "symbol": "ADA/USDT:USDT",
+      "side": "SELL",
+      "entry": 0.1292,
+      "exit": 0.12981853565971022,
+      "tp": 0.12327555336740494,
+      "initial_sl": 0.12981853565971022,
+      "result": "SL",
+      "pnl": -23.9371,
+      "final_leg_pnl": -23.9371,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-07T19:01:35+00:00",
+      "close_time": "2026-12-07T20:31:37+00:00",
+      "balance_after": 20194.3724
     }
   ],
   "open_positions": {
@@ -65568,7 +65592,7 @@
       "side": "SELL",
       "entry": 59.6,
       "tp": 58.66320869209032,
-      "sl": 60.02663583271055,
+      "sl": 59.6,
       "risk_amount": 35.79159670390479,
       "size": 83.89261744966443,
       "param_key": [
@@ -65582,44 +65606,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-07T19:01:33+00:00",
       "funding_paid": 0.0,
-      "last_price": 59.56,
-      "unrealized_pnl": 3.3557,
-      "unrealized_r": 0.094,
+      "last_price": 59.34,
+      "unrealized_pnl": 21.8121,
+      "unrealized_r": 0.609,
       "initial_sl": 60.02663583271055,
       "initial_risk_amount": 35.79159670390479,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-07T20:16:05+00:00"
-    },
-    "ADA/USDT:USDT": {
-      "symbol": "ADA/USDT:USDT",
-      "side": "SELL",
-      "entry": 0.1292,
-      "tp": 0.12327555336740494,
-      "sl": 0.12981853565971022,
-      "risk_amount": 23.937138533676723,
-      "size": 38699.69040247678,
-      "param_key": [
-        2.0,
-        1.0,
-        0.5
-      ],
-      "open_time": "2026-12-07T19:01:35+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-07T19:01:35+00:00",
-      "funding_paid": 0.0,
-      "last_price": 0.1296,
-      "unrealized_pnl": -15.4799,
-      "unrealized_r": -0.647,
-      "initial_sl": 0.12981853565971022,
-      "initial_risk_amount": 23.937138533676723,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-07T20:16:08+00:00"
+      "last_check_time": "2026-12-07T20:31:35+00:00"
     },
     "AVAX/USDT:USDT": {
       "symbol": "AVAX/USDT:USDT",
@@ -65640,15 +65635,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-07T19:35:10+00:00",
       "funding_paid": 0.0,
-      "last_price": 5.636,
-      "unrealized_pnl": -12.4511,
-      "unrealized_r": -0.449,
+      "last_price": 5.63,
+      "unrealized_pnl": -7.1149,
+      "unrealized_r": -0.257,
       "initial_sl": 5.65315268887962,
       "initial_risk_amount": 27.706055567076245,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-07T20:16:10+00:00"
+      "last_check_time": "2026-12-07T20:31:39+00:00"
     },
     "ETHFI/USDT:USDT": {
       "symbol": "ETHFI/USDT:USDT",
@@ -65669,15 +65664,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-07T19:35:10+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.3658,
-      "unrealized_pnl": 10.9589,
-      "unrealized_r": 0.278,
+      "last_price": 0.3664,
+      "unrealized_pnl": 19.1781,
+      "unrealized_r": 0.486,
       "initial_sl": 0.3621193318533459,
       "initial_risk_amount": 39.46120748841244,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-07T20:16:11+00:00"
+      "last_check_time": "2026-12-07T20:31:42+00:00"
     }
   }
 }
