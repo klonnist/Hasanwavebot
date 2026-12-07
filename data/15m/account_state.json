@@ -1,5 +1,5 @@
 {
-  "balance": 10522.504898716832,
+  "balance": 10281.093954510823,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -3443,38 +3443,33 @@
       "open_time": "2026-12-06T21:01:20+00:00",
       "close_time": "2026-12-07T02:01:17+00:00",
       "balance_after": 10522.5049
-    }
-  ],
-  "open_positions": {
-    "ETHFI/USDT:USDT": {
+    },
+    {
       "symbol": "ETHFI/USDT:USDT",
       "side": "SELL",
       "entry": 0.3728,
+      "exit": 0.3907996,
       "tp": 0.35519959999999995,
-      "sl": 0.3907996,
-      "risk_amount": 241.41094420600862,
-      "size": 13412.017167381973,
+      "initial_sl": 0.3907996,
+      "result": "SL",
+      "pnl": -241.4109,
+      "final_leg_pnl": -241.4109,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.5,
         1.618,
         0.382
       ],
-      "open_time": "2026-12-06T17:45:53+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-07T01:45:53+00:00",
-      "funding_paid": 0.1966354949005,
-      "last_price": 0.3903,
-      "unrealized_pnl": -234.7103,
-      "unrealized_r": -0.972,
-      "initial_sl": 0.3907996,
-      "initial_risk_amount": 241.41094420600862,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-07T02:01:18+00:00"
-    },
+      "funding_paid": 0.1966,
+      "open_time": "2026-12-06T17:45:53+00:00",
+      "close_time": "2026-12-07T02:15:53+00:00",
+      "balance_after": 10281.094
+    }
+  ],
+  "open_positions": {
     "AVAX/USDT:USDT": {
       "symbol": "AVAX/USDT:USDT",
       "side": "SELL",
@@ -3494,15 +3489,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-06T22:31:03+00:00",
       "funding_paid": 0.0,
-      "last_price": 5.75,
-      "unrealized_pnl": -92.1006,
-      "unrealized_r": -0.741,
+      "last_price": 5.736,
+      "unrealized_pnl": -79.7024,
+      "unrealized_r": -0.641,
       "initial_sl": 5.786368,
       "initial_risk_amount": 124.30747431810174,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-07T02:01:18+00:00"
+      "last_check_time": "2026-12-07T02:15:52+00:00"
     }
   }
 }
