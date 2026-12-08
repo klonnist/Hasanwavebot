@@ -1,5 +1,5 @@
 {
-  "balance": 20017.289527337765,
+  "balance": 20074.24375979734,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -68176,6 +68176,51 @@
       "open_time": "2026-12-08T18:01:37+00:00",
       "close_time": "2026-12-08T18:16:20+00:00",
       "balance_after": 20017.2895
+    },
+    {
+      "symbol": "NEAR/USDT:USDT",
+      "side": "SELL",
+      "result": "PARTIAL_TP",
+      "entry": 3.024,
+      "exit": 2.9895540802084506,
+      "tp": 2.939803800366116,
+      "initial_sl": 3.0469639465276996,
+      "pnl": 28.4771,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        0.5,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-08T18:16:20+00:00",
+      "close_time": "2026-12-08T19:01:33+00:00",
+      "balance_after": 20045.7666
+    },
+    {
+      "symbol": "NEAR/USDT:USDT",
+      "side": "SELL",
+      "entry": 3.024,
+      "exit": 2.9895540802084506,
+      "tp": 2.939803800366116,
+      "initial_sl": 3.0469639465276996,
+      "result": "SL",
+      "pnl": 56.9542,
+      "final_leg_pnl": 28.4771,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        0.5,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-08T18:16:20+00:00",
+      "close_time": "2026-12-08T19:01:33+00:00",
+      "balance_after": 20074.2438
     }
   ],
   "open_positions": {
@@ -68206,36 +68251,7 @@
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-08T18:46:15+00:00"
-    },
-    "NEAR/USDT:USDT": {
-      "symbol": "NEAR/USDT:USDT",
-      "side": "SELL",
-      "entry": 3.024,
-      "tp": 2.939803800366116,
-      "sl": 3.024,
-      "risk_amount": 37.96948830638164,
-      "size": 1653.4391534391534,
-      "param_key": [
-        1.5,
-        0.5,
-        0.5
-      ],
-      "open_time": "2026-12-08T18:16:20+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-08T18:16:20+00:00",
-      "funding_paid": 0.0,
-      "last_price": 3.004,
-      "unrealized_pnl": 33.0688,
-      "unrealized_r": 0.871,
-      "initial_sl": 3.0469639465276996,
-      "initial_risk_amount": 37.96948830638164,
-      "breakeven_done": true,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-08T18:46:18+00:00"
+      "last_check_time": "2026-12-08T19:01:31+00:00"
     },
     "XRP/USDT:USDT": {
       "symbol": "XRP/USDT:USDT",
@@ -68256,15 +68272,44 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-08T18:31:27+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.8,
-      "unrealized_pnl": -10.6476,
-      "unrealized_r": -0.334,
+      "last_price": 0.7978,
+      "unrealized_pnl": 3.1317,
+      "unrealized_r": 0.098,
       "initial_sl": 0.8033851241207927,
       "initial_risk_amount": 31.849706381013718,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-08T18:46:12+00:00"
+      "last_check_time": "2026-12-08T19:01:29+00:00"
+    },
+    "ETHFI/USDT:USDT": {
+      "symbol": "ETHFI/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.3603,
+      "tp": 0.371521465674868,
+      "sl": 0.3547309854455847,
+      "risk_amount": 77.28302184867235,
+      "size": 13877.324451845683,
+      "param_key": [
+        2.5,
+        1.0,
+        0.5
+      ],
+      "open_time": "2026-12-08T19:01:32+00:00",
+      "leverage": 10.0,
+      "notional": 5000.0,
+      "margin": 500.0,
+      "last_funding_time": "2026-12-08T19:01:32+00:00",
+      "funding_paid": 0.0,
+      "last_price": 0.3603,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 0.3547309854455847,
+      "initial_risk_amount": 77.28302184867235,
+      "breakeven_done": false,
+      "partial_tp_done": false,
+      "partial_pnl_realized": 0.0,
+      "last_check_time": ""
     }
   }
 }
