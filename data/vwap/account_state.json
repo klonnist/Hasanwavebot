@@ -1,5 +1,5 @@
 {
-  "balance": 20547.536048467635,
+  "balance": 20549.18827758874,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -70873,38 +70873,102 @@
       "open_time": "2026-12-09T17:46:14+00:00",
       "close_time": "2026-12-09T19:46:10+00:00",
       "balance_after": 20547.536
-    }
-  ],
-  "open_positions": {
-    "LINK/USDT:USDT": {
-      "symbol": "LINK/USDT:USDT",
-      "side": "BUY",
-      "entry": 7.292,
-      "tp": 7.446715137367352,
-      "sl": 7.292,
-      "risk_amount": 53.654224394055426,
-      "size": 685.6829402084476,
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "entry": 49782.2,
+      "exit": 50157.523128356435,
+      "tp": 47917.51220709598,
+      "initial_sl": 50157.523128356435,
+      "result": "SL",
+      "pnl": -37.6965,
+      "final_leg_pnl": -37.6965,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-09T19:31:28+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-09T19:31:28+00:00",
       "funding_paid": 0.0,
-      "last_price": 7.358,
-      "unrealized_pnl": 45.2551,
-      "unrealized_r": 0.843,
-      "initial_sl": 7.213750679143709,
-      "initial_risk_amount": 53.654224394055426,
-      "breakeven_done": true,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-09T20:01:34+00:00"
+      "open_time": "2026-12-09T20:01:32+00:00",
+      "close_time": "2026-12-09T20:16:04+00:00",
+      "balance_after": 20509.8395
     },
+    {
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "entry": 1491.07,
+      "exit": 1503.3363137762024,
+      "tp": 1468.3137356965447,
+      "initial_sl": 1503.3363137762024,
+      "result": "SL",
+      "pnl": -41.1326,
+      "final_leg_pnl": -41.1326,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
+      "param_key": [
+        1.5,
+        0.75,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-09T20:01:32+00:00",
+      "close_time": "2026-12-09T20:16:05+00:00",
+      "balance_after": 20468.7069
+    },
+    {
+      "symbol": "LINK/USDT:USDT",
+      "side": "BUY",
+      "result": "PARTIAL_TP",
+      "entry": 7.292,
+      "exit": 7.4093739812844355,
+      "tp": 7.446715137367352,
+      "initial_sl": 7.213750679143709,
+      "pnl": 40.2407,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-09T19:31:28+00:00",
+      "close_time": "2026-12-09T20:16:07+00:00",
+      "balance_after": 20508.9476
+    },
+    {
+      "symbol": "LINK/USDT:USDT",
+      "side": "BUY",
+      "entry": 7.292,
+      "exit": 7.4093739812844355,
+      "tp": 7.446715137367352,
+      "initial_sl": 7.213750679143709,
+      "result": "SL",
+      "pnl": 80.4813,
+      "final_leg_pnl": 40.2407,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-09T19:31:28+00:00",
+      "close_time": "2026-12-09T20:16:07+00:00",
+      "balance_after": 20549.1883
+    }
+  ],
+  "open_positions": {
     "ETHFI/USDT:USDT": {
       "symbol": "ETHFI/USDT:USDT",
       "side": "BUY",
@@ -70924,15 +70988,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-09T19:31:29+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.3497,
-      "unrealized_pnl": 22.9819,
-      "unrealized_r": 0.208,
+      "last_price": 0.3476,
+      "unrealized_pnl": -7.1818,
+      "unrealized_r": -0.065,
       "initial_sl": 0.34039558048220536,
       "initial_risk_amount": 110.66388276062422,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-09T20:01:37+00:00"
+      "last_check_time": "2026-12-09T20:16:10+00:00"
     },
     "NEAR/USDT:USDT": {
       "symbol": "NEAR/USDT:USDT",
@@ -70953,73 +71017,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-09T19:31:29+00:00",
       "funding_paid": 0.0,
-      "last_price": 2.778,
-      "unrealized_pnl": 82.3271,
-      "unrealized_r": 0.653,
+      "last_price": 2.742,
+      "unrealized_pnl": 16.4654,
+      "unrealized_r": 0.131,
       "initial_sl": 2.6641049107324486,
       "initial_risk_amount": 126.04297341301042,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-09T20:01:39+00:00"
-    },
-    "BTC/USDT:USDT": {
-      "symbol": "BTC/USDT:USDT",
-      "side": "SELL",
-      "entry": 49782.2,
-      "tp": 47917.51220709598,
-      "sl": 50157.523128356435,
-      "risk_amount": 37.696518871849605,
-      "size": 0.10043750577515659,
-      "param_key": [
-        1.5,
-        1.0,
-        0.5
-      ],
-      "open_time": "2026-12-09T20:01:32+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-09T20:01:32+00:00",
-      "funding_paid": 0.0,
-      "last_price": 49782.2,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 50157.523128356435,
-      "initial_risk_amount": 37.696518871849605,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
-    },
-    "ETH/USDT:USDT": {
-      "symbol": "ETH/USDT:USDT",
-      "side": "SELL",
-      "entry": 1491.07,
-      "tp": 1468.3137356965447,
-      "sl": 1503.3363137762024,
-      "risk_amount": 41.13258859812894,
-      "size": 3.353296625912935,
-      "param_key": [
-        1.5,
-        0.75,
-        0.5
-      ],
-      "open_time": "2026-12-09T20:01:32+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-09T20:01:32+00:00",
-      "funding_paid": 0.0,
-      "last_price": 1491.07,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 1503.3363137762024,
-      "initial_risk_amount": 41.13258859812894,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "last_check_time": "2026-12-09T20:16:13+00:00"
     }
   }
 }
