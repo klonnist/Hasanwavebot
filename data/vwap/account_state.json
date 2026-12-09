@@ -1,5 +1,5 @@
 {
-  "balance": 20549.18827758874,
+  "balance": 20591.657836894392,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -70966,6 +70966,51 @@
       "open_time": "2026-12-09T19:31:28+00:00",
       "close_time": "2026-12-09T20:16:07+00:00",
       "balance_after": 20549.1883
+    },
+    {
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "result": "PARTIAL_TP",
+      "entry": 1504.93,
+      "exit": 1492.1472572228283,
+      "tp": 1483.5290370284592,
+      "initial_sl": 1513.4518285181146,
+      "pnl": 21.2348,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        0.5,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-09T21:31:17+00:00",
+      "close_time": "2026-12-09T21:46:11+00:00",
+      "balance_after": 20570.4231
+    },
+    {
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "entry": 1504.93,
+      "exit": 1492.1472572228283,
+      "tp": 1483.5290370284592,
+      "initial_sl": 1513.4518285181146,
+      "result": "SL",
+      "pnl": 42.4696,
+      "final_leg_pnl": 21.2348,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        0.5,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-09T21:31:17+00:00",
+      "close_time": "2026-12-09T21:46:11+00:00",
+      "balance_after": 20591.6578
     }
   ],
   "open_positions": {
@@ -70988,15 +71033,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-09T19:31:29+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.3499,
-      "unrealized_pnl": 25.8546,
-      "unrealized_r": 0.234,
+      "last_price": 0.3527,
+      "unrealized_pnl": 66.073,
+      "unrealized_r": 0.597,
       "initial_sl": 0.34039558048220536,
       "initial_risk_amount": 110.66388276062422,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-09T21:31:21+00:00"
+      "last_check_time": "2026-12-09T21:46:15+00:00"
     },
     "NEAR/USDT:USDT": {
       "symbol": "NEAR/USDT:USDT",
@@ -71017,40 +71062,40 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-09T19:31:29+00:00",
       "funding_paid": 0.0,
-      "last_price": 2.778,
-      "unrealized_pnl": 82.3271,
-      "unrealized_r": 0.653,
+      "last_price": 2.781,
+      "unrealized_pnl": 87.8156,
+      "unrealized_r": 0.697,
       "initial_sl": 2.6641049107324486,
       "initial_risk_amount": 126.04297341301042,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-09T21:31:24+00:00"
+      "last_check_time": "2026-12-09T21:46:18+00:00"
     },
-    "ETH/USDT:USDT": {
-      "symbol": "ETH/USDT:USDT",
+    "BTC/USDT:USDT": {
+      "symbol": "BTC/USDT:USDT",
       "side": "SELL",
-      "entry": 1504.93,
-      "tp": 1483.5290370284592,
-      "sl": 1513.4518285181146,
-      "risk_amount": 28.31303953710302,
-      "size": 3.322413667080861,
+      "entry": 49990.3,
+      "tp": 48026.31125154112,
+      "sl": 50395.564268242204,
+      "risk_amount": 40.53429047657256,
+      "size": 0.10001940376433027,
       "param_key": [
         1.5,
-        0.5,
+        1.0,
         0.5
       ],
-      "open_time": "2026-12-09T21:31:17+00:00",
+      "open_time": "2026-12-09T21:46:10+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-09T21:31:17+00:00",
+      "last_funding_time": "2026-12-09T21:46:10+00:00",
       "funding_paid": 0.0,
-      "last_price": 1504.93,
+      "last_price": 49990.3,
       "unrealized_pnl": 0.0,
       "unrealized_r": 0.0,
-      "initial_sl": 1513.4518285181146,
-      "initial_risk_amount": 28.31303953710302,
+      "initial_sl": 50395.564268242204,
+      "initial_risk_amount": 40.53429047657256,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
