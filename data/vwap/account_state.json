@@ -1,5 +1,5 @@
 {
-  "balance": 20861.667453310936,
+  "balance": 20818.247790054033,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -73219,38 +73219,33 @@
       "open_time": "2026-12-10T20:46:16+00:00",
       "close_time": "2026-12-10T22:46:13+00:00",
       "balance_after": 20861.6675
-    }
-  ],
-  "open_positions": {
-    "AVAX/USDT:USDT": {
+    },
+    {
       "symbol": "AVAX/USDT:USDT",
       "side": "BUY",
       "entry": 5.576,
+      "exit": 5.5275783915359,
       "tp": 5.647392232819373,
-      "sl": 5.5275783915359,
-      "risk_amount": 43.41966325690443,
-      "size": 896.700143472023,
+      "initial_sl": 5.5275783915359,
+      "result": "SL",
+      "pnl": -43.4197,
+      "final_leg_pnl": -43.4197,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.5,
         0.5,
         0.5
       ],
-      "open_time": "2026-12-10T22:46:11+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-10T22:46:11+00:00",
       "funding_paid": 0.0,
-      "last_price": 5.576,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 5.5275783915359,
-      "initial_risk_amount": 43.41966325690443,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
-    },
+      "open_time": "2026-12-10T22:46:11+00:00",
+      "close_time": "2026-12-10T23:01:37+00:00",
+      "balance_after": 20818.2478
+    }
+  ],
+  "open_positions": {
     "NEAR/USDT:USDT": {
       "symbol": "NEAR/USDT:USDT",
       "side": "BUY",
@@ -73270,15 +73265,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-10T22:46:13+00:00",
       "funding_paid": 0.0,
-      "last_price": 2.611,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
+      "last_price": 2.607,
+      "unrealized_pnl": -7.6599,
+      "unrealized_r": -0.153,
       "initial_sl": 2.584884188147934,
       "initial_risk_amount": 50.01112955202289,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "last_check_time": "2026-12-10T23:01:40+00:00"
     }
   }
 }
