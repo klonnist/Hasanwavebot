@@ -1,5 +1,5 @@
 {
-  "balance": 20713.638985493744,
+  "balance": 20657.295128428646,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -74362,95 +74362,79 @@
       "open_time": "2026-12-11T08:16:13+00:00",
       "close_time": "2026-12-11T08:46:04+00:00",
       "balance_after": 20713.639
-    }
-  ],
-  "open_positions": {
-    "BTC/USDT:USDT": {
+    },
+    {
       "symbol": "BTC/USDT:USDT",
       "side": "BUY",
       "entry": 46316.2,
+      "exit": 46581.8,
       "tp": 48381.19606323209,
-      "sl": 46581.8,
-      "risk_amount": 6.4098178158484735,
-      "size": 0.05397679429659601,
+      "initial_sl": 46197.44863843104,
+      "result": "SL",
+      "pnl": 23.951,
+      "final_leg_pnl": 14.3362,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.868,
       "param_key": [
         1.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-11T08:01:28+00:00",
       "leverage": 10.0,
-      "notional": 2500.0,
-      "margin": 250.0,
-      "last_funding_time": "2026-12-11T08:01:28+00:00",
       "funding_paid": 0.0,
-      "last_price": 46705.5,
-      "unrealized_pnl": 21.0132,
-      "unrealized_r": 3.278,
-      "initial_sl": 46197.44863843104,
-      "initial_risk_amount": 12.819635631696947,
-      "breakeven_done": true,
-      "partial_tp_done": true,
-      "partial_pnl_realized": 9.614726723772907,
-      "last_check_time": "2026-12-11T08:46:01+00:00"
+      "open_time": "2026-12-11T08:01:28+00:00",
+      "close_time": "2026-12-11T09:01:36+00:00",
+      "balance_after": 20727.9752
     },
-    "DOGE/USDT:USDT": {
+    {
       "symbol": "DOGE/USDT:USDT",
       "side": "BUY",
       "entry": 0.04713,
+      "exit": 0.04687747953898636,
       "tp": 0.048195332780618785,
-      "sl": 0.04687747953898636,
-      "risk_amount": 26.78977944129388,
-      "size": 106089.53957139826,
+      "initial_sl": 0.04687747953898636,
+      "result": "SL",
+      "pnl": -26.7898,
+      "final_leg_pnl": -26.7898,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.5,
         0.75,
         0.5
       ],
-      "open_time": "2026-12-11T08:46:03+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-11T08:46:03+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.04713,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 0.04687747953898636,
-      "initial_risk_amount": 26.78977944129388,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "open_time": "2026-12-11T08:46:03+00:00",
+      "close_time": "2026-12-11T09:01:39+00:00",
+      "balance_after": 20701.1854
     },
-    "ETHFI/USDT:USDT": {
+    {
       "symbol": "ETHFI/USDT:USDT",
       "side": "BUY",
       "entry": 0.3358,
+      "exit": 0.3328523264990678,
       "tp": 0.35491159019965823,
-      "sl": 0.3328523264990678,
-      "risk_amount": 43.89031418898405,
-      "size": 14889.815366289458,
+      "initial_sl": 0.3328523264990678,
+      "result": "SL",
+      "pnl": -43.8903,
+      "final_leg_pnl": -43.8903,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-11T08:46:04+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-11T08:46:04+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.3358,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 0.3328523264990678,
-      "initial_risk_amount": 43.89031418898405,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "open_time": "2026-12-11T08:46:04+00:00",
+      "close_time": "2026-12-11T09:01:41+00:00",
+      "balance_after": 20657.2951
     }
-  }
+  ],
+  "open_positions": {}
 }
