@@ -1,5 +1,5 @@
 {
-  "balance": 20783.336234015725,
+  "balance": 20812.5367165483,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -73732,6 +73732,54 @@
       "open_time": "2026-12-11T03:46:18+00:00",
       "close_time": "2026-12-11T04:16:18+00:00",
       "balance_after": 20783.3362
+    },
+    {
+      "symbol": "XRP/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.7799,
+      "exit": 0.7830483744121315,
+      "tp": 0.8000238563679064,
+      "initial_sl": 0.7778010837252457,
+      "result": "SL",
+      "pnl": 20.1845,
+      "final_leg_pnl": 10.0922,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-11T04:01:30+00:00",
+      "close_time": "2026-12-11T04:31:25+00:00",
+      "balance_after": 20793.4285
+    },
+    {
+      "symbol": "NEAR/USDT:USDT",
+      "side": "BUY",
+      "entry": 2.604,
+      "exit": 2.6239031480204833,
+      "tp": 2.7774196242379943,
+      "initial_sl": 2.590731234653011,
+      "result": "SL",
+      "pnl": 38.2165,
+      "final_leg_pnl": 19.1082,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        0.75,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-11T03:46:18+00:00",
+      "close_time": "2026-12-11T04:31:29+00:00",
+      "balance_after": 20812.5367
     }
   ],
   "open_positions": {
@@ -73740,7 +73788,7 @@
       "side": "BUY",
       "entry": 0.1241,
       "tp": 0.12869234112773134,
-      "sl": 0.12495,
+      "sl": 0.1251,
       "risk_amount": 8.760176946095035,
       "size": 20145.044319097502,
       "param_key": [
@@ -73754,73 +73802,15 @@
       "margin": 250.0,
       "last_funding_time": "2026-12-11T03:46:18+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.1258,
-      "unrealized_pnl": 34.2466,
-      "unrealized_r": 3.909,
+      "last_price": 0.1259,
+      "unrealized_pnl": 36.2611,
+      "unrealized_r": 4.139,
       "initial_sl": 0.12366514481639584,
       "initial_risk_amount": 17.52035389219007,
       "breakeven_done": true,
       "partial_tp_done": true,
       "partial_pnl_realized": 13.140265419142413,
-      "last_check_time": "2026-12-11T04:16:16+00:00"
-    },
-    "NEAR/USDT:USDT": {
-      "symbol": "NEAR/USDT:USDT",
-      "side": "BUY",
-      "entry": 2.604,
-      "tp": 2.7774196242379943,
-      "sl": 2.6239031480204833,
-      "risk_amount": 12.738830018230562,
-      "size": 960.0614439324116,
-      "param_key": [
-        2.0,
-        0.75,
-        0.5
-      ],
-      "open_time": "2026-12-11T03:46:18+00:00",
-      "leverage": 10.0,
-      "notional": 2500.0,
-      "margin": 250.0,
-      "last_funding_time": "2026-12-11T03:46:18+00:00",
-      "funding_paid": 0.0,
-      "last_price": 2.635,
-      "unrealized_pnl": 29.7619,
-      "unrealized_r": 2.336,
-      "initial_sl": 2.590731234653011,
-      "initial_risk_amount": 25.477660036461124,
-      "breakeven_done": true,
-      "partial_tp_done": true,
-      "partial_pnl_realized": 19.108245027345628,
-      "last_check_time": "2026-12-11T04:16:19+00:00"
-    },
-    "XRP/USDT:USDT": {
-      "symbol": "XRP/USDT:USDT",
-      "side": "BUY",
-      "entry": 0.7799,
-      "tp": 0.8000238563679064,
-      "sl": 0.7830483744121315,
-      "risk_amount": 6.728158336819901,
-      "size": 3205.539171688678,
-      "param_key": [
-        2.0,
-        1.0,
-        0.5
-      ],
-      "open_time": "2026-12-11T04:01:30+00:00",
-      "leverage": 10.0,
-      "notional": 2500.0,
-      "margin": 250.0,
-      "last_funding_time": "2026-12-11T04:01:30+00:00",
-      "funding_paid": 0.0,
-      "last_price": 0.785,
-      "unrealized_pnl": 16.3482,
-      "unrealized_r": 2.43,
-      "initial_sl": 0.7778010837252457,
-      "initial_risk_amount": 13.456316673639803,
-      "breakeven_done": true,
-      "partial_tp_done": true,
-      "partial_pnl_realized": 10.092237505229674,
-      "last_check_time": "2026-12-11T04:16:13+00:00"
+      "last_check_time": "2026-12-11T04:31:28+00:00"
     }
   }
 }
