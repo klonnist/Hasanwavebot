@@ -1,5 +1,5 @@
 {
-  "balance": 7323.083575031305,
+  "balance": 7473.083575031305,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -21799,6 +21799,51 @@
       "open_time": "2026-12-12T22:32:24+00:00",
       "close_time": "2026-12-13T05:02:44+00:00",
       "balance_after": 7323.0977
+    },
+    {
+      "symbol": "AAVE/USDT:USDT",
+      "side": "BUY",
+      "result": "PARTIAL_TP",
+      "entry": 90.26,
+      "exit": 94.57024999999999,
+      "tp": 95.88650000000001,
+      "initial_sl": 87.38650000000001,
+      "pnl": 75.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.8,
+        1.618,
+        0.382
+      ],
+      "leverage": 10000.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-13T00:46:51+00:00",
+      "close_time": "2026-12-13T05:32:06+00:00",
+      "balance_after": 7398.0836
+    },
+    {
+      "symbol": "AAVE/USDT:USDT",
+      "side": "BUY",
+      "entry": 90.26,
+      "exit": 94.57024999999999,
+      "tp": 95.88650000000001,
+      "initial_sl": 87.38650000000001,
+      "result": "SL",
+      "pnl": 150.0,
+      "final_leg_pnl": 75.0,
+      "partial_taken": true,
+      "notional": 3141.12,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.8,
+        1.618,
+        0.382
+      ],
+      "leverage": 10000.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-13T00:46:51+00:00",
+      "close_time": "2026-12-13T05:32:06+00:00",
+      "balance_after": 7473.0836
     }
   ],
   "open_positions": {
@@ -21821,15 +21866,15 @@
       "margin": 0.0505719706990449,
       "last_funding_time": "2026-12-13T01:32:15+00:00",
       "funding_paid": 16.60354280638875,
-      "last_price": 0.00403,
-      "unrealized_pnl": 46.1818,
-      "unrealized_r": 0.462,
+      "last_price": 0.00404,
+      "unrealized_pnl": 45.0416,
+      "unrealized_r": 0.45,
       "initial_sl": 0.005311967999999999,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:08+00:00"
+      "last_check_time": "2026-12-13T05:32:18+00:00"
     },
     "LIT/USDT:USDT": {
       "symbol": "LIT/USDT:USDT",
@@ -21850,15 +21895,15 @@
       "margin": 0.04191098518112548,
       "last_funding_time": "2026-12-13T02:32:06+00:00",
       "funding_paid": -0.32260313118646294,
-      "last_price": 2.0823,
-      "unrealized_pnl": -21.5205,
-      "unrealized_r": -0.215,
+      "last_price": 2.094,
+      "unrealized_pnl": -23.9963,
+      "unrealized_r": -0.24,
       "initial_sl": 2.4531729999999996,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:00+00:00"
+      "last_check_time": "2026-12-13T05:32:11+00:00"
     },
     "STABLE/USDT:USDT": {
       "symbol": "STABLE/USDT:USDT",
@@ -21879,15 +21924,15 @@
       "margin": 0.03390523016071937,
       "last_funding_time": "2026-12-12T22:02:29+00:00",
       "funding_paid": 2.672653774083164,
-      "last_price": 0.01293,
-      "unrealized_pnl": 117.0803,
-      "unrealized_r": 1.171,
+      "last_price": 0.01297,
+      "unrealized_pnl": 116.3937,
+      "unrealized_r": 1.164,
       "initial_sl": 0.02557506,
       "initial_risk_amount": 100.0,
       "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:09+00:00"
+      "last_check_time": "2026-12-13T05:32:19+00:00"
     },
     "XLM/USDT:USDT": {
       "symbol": "XLM/USDT:USDT",
@@ -21908,15 +21953,15 @@
       "margin": 0.09797738970648764,
       "last_funding_time": "2026-12-13T05:16:45+00:00",
       "funding_paid": -2.238849802144225,
-      "last_price": 0.12444,
-      "unrealized_pnl": 44.7036,
-      "unrealized_r": 0.447,
+      "last_price": 0.1248,
+      "unrealized_pnl": 47.6673,
+      "unrealized_r": 0.477,
       "initial_sl": 0.10686332,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:05+00:00"
+      "last_check_time": "2026-12-13T05:32:15+00:00"
     },
     "HBAR/USDT:USDT": {
       "symbol": "HBAR/USDT:USDT",
@@ -21937,15 +21982,15 @@
       "margin": 0.10018441807859663,
       "last_funding_time": "2026-12-12T22:17:01+00:00",
       "funding_paid": 0.2437780287560982,
-      "last_price": 0.04749,
-      "unrealized_pnl": 47.8121,
-      "unrealized_r": 0.478,
+      "last_price": 0.0476,
+      "unrealized_pnl": 45.6023,
+      "unrealized_r": 0.456,
       "initial_sl": 0.05484782,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:10+00:00"
+      "last_check_time": "2026-12-13T05:32:19+00:00"
     },
     "ONDO/USDT:USDT": {
       "symbol": "ONDO/USDT:USDT",
@@ -21966,15 +22011,15 @@
       "margin": 0.2474660591407855,
       "last_funding_time": "2026-12-12T23:17:19+00:00",
       "funding_paid": 1.099200754312961,
-      "last_price": 0.2166,
-      "unrealized_pnl": -43.0073,
-      "unrealized_r": -0.43,
+      "last_price": 0.2171,
+      "unrealized_pnl": -48.819,
+      "unrealized_r": -0.488,
       "initial_sl": 0.22150319999999998,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:10+00:00"
+      "last_check_time": "2026-12-13T05:32:20+00:00"
     },
     "DOT/USDT:USDT": {
       "symbol": "DOT/USDT:USDT",
@@ -21995,15 +22040,15 @@
       "margin": 0.2904905308251858,
       "last_funding_time": "2026-12-12T23:32:38+00:00",
       "funding_paid": -1.2722302665609027,
-      "last_price": 0.5492,
-      "unrealized_pnl": 6.8925,
-      "unrealized_r": 0.069,
+      "last_price": 0.551,
+      "unrealized_pnl": 16.4359,
+      "unrealized_r": 0.164,
       "initial_sl": 0.5290388,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:11+00:00"
+      "last_check_time": "2026-12-13T05:32:21+00:00"
     },
     "SHELL/USDT:USDT": {
       "symbol": "SHELL/USDT:USDT",
@@ -22024,15 +22069,15 @@
       "margin": 0.07131665163097664,
       "last_funding_time": "2026-12-13T01:32:10+00:00",
       "funding_paid": 0.14263330326195328,
-      "last_price": 0.03141,
-      "unrealized_pnl": 32.5246,
-      "unrealized_r": 0.325,
+      "last_price": 0.03166,
+      "unrealized_pnl": 38.4597,
+      "unrealized_r": 0.385,
       "initial_sl": 0.025827799999999998,
       "initial_risk_amount": 100.0,
       "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:06+00:00"
+      "last_check_time": "2026-12-13T05:32:16+00:00"
     },
     "TRUMP/USDT:USDT": {
       "symbol": "TRUMP/USDT:USDT",
@@ -22053,15 +22098,15 @@
       "margin": 0.1957832883316266,
       "last_funding_time": "2026-12-13T02:02:16+00:00",
       "funding_paid": -1.5253643582888647,
-      "last_price": 0.7433,
-      "unrealized_pnl": -35.4324,
-      "unrealized_r": -0.354,
+      "last_price": 0.7446,
+      "unrealized_pnl": -32.0702,
+      "unrealized_r": -0.321,
       "initial_sl": 0.7183348,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:54+00:00"
+      "last_check_time": "2026-12-13T05:32:04+00:00"
     },
     "LTC/USDT:USDT": {
       "symbol": "LTC/USDT:USDT",
@@ -22082,15 +22127,15 @@
       "margin": 0.20158731809813105,
       "last_funding_time": "2026-12-13T05:02:29+00:00",
       "funding_paid": -0.5687959173680699,
-      "last_price": 40.04,
-      "unrealized_pnl": 66.5717,
-      "unrealized_r": 0.666,
+      "last_price": 40.1,
+      "unrealized_pnl": 69.6922,
+      "unrealized_r": 0.697,
       "initial_sl": 36.83726,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:51+00:00"
+      "last_check_time": "2026-12-13T05:32:01+00:00"
     },
     "OKB/USDT:USDT": {
       "symbol": "OKB/USDT:USDT",
@@ -22111,15 +22156,15 @@
       "margin": 0.29777663806606114,
       "last_funding_time": "2026-12-13T01:16:52+00:00",
       "funding_paid": -0.645480698733326,
-      "last_price": 87.02,
-      "unrealized_pnl": 37.7722,
-      "unrealized_r": 0.378,
+      "last_price": 87.15,
+      "unrealized_pnl": 42.2771,
+      "unrealized_r": 0.423,
       "initial_sl": 83.04427999999999,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:53+00:00"
+      "last_check_time": "2026-12-13T05:32:03+00:00"
     },
     "AT/USDT:USDT": {
       "symbol": "AT/USDT:USDT",
@@ -22140,15 +22185,15 @@
       "margin": 0.0814378393693907,
       "last_funding_time": "2026-12-13T03:31:45+00:00",
       "funding_paid": 0.08143783936939071,
-      "last_price": 0.15123,
-      "unrealized_pnl": 3.3525,
-      "unrealized_r": 0.034,
+      "last_price": 0.15276,
+      "unrealized_pnl": 11.6255,
+      "unrealized_r": 0.116,
       "initial_sl": 0.13211614,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:49+00:00"
+      "last_check_time": "2026-12-13T05:31:59+00:00"
     },
     "BABY/USDT:USDT": {
       "symbol": "BABY/USDT:USDT",
@@ -22169,15 +22214,15 @@
       "margin": 0.2906371984296528,
       "last_funding_time": "2026-12-13T04:02:18+00:00",
       "funding_paid": 2.343248359901198,
-      "last_price": 0.005019,
-      "unrealized_pnl": 99.5448,
-      "unrealized_r": 0.995,
+      "last_price": 0.005058,
+      "unrealized_pnl": 77.7344,
+      "unrealized_r": 0.777,
       "initial_sl": 0.0053758140000000005,
       "initial_risk_amount": 100.0,
       "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:12+00:00"
+      "last_check_time": "2026-12-13T05:32:21+00:00"
     },
     "NEAR/USDT:USDT": {
       "symbol": "NEAR/USDT:USDT",
@@ -22198,15 +22243,15 @@
       "margin": 0.3125000000000003,
       "last_funding_time": "2026-12-12T23:16:34+00:00",
       "funding_paid": 0.0,
-      "last_price": 2.53,
-      "unrealized_pnl": -78.5049,
-      "unrealized_r": -0.785,
+      "last_price": 2.538,
+      "unrealized_pnl": -88.6345,
+      "unrealized_r": -0.886,
       "initial_sl": 2.546976,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:52+00:00"
+      "last_check_time": "2026-12-13T05:32:02+00:00"
     },
     "ADA/USDT:USDT": {
       "symbol": "ADA/USDT:USDT",
@@ -22235,7 +22280,7 @@
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:01+00:00"
+      "last_check_time": "2026-12-13T05:32:11+00:00"
     },
     "KITE/USDT:USDT": {
       "symbol": "KITE/USDT:USDT",
@@ -22256,44 +22301,15 @@
       "margin": 0.3474030230946459,
       "last_funding_time": "2026-12-12T23:47:03+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.073,
-      "unrealized_pnl": 55.7231,
-      "unrealized_r": 0.557,
+      "last_price": 0.07379,
+      "unrealized_pnl": 18.7305,
+      "unrealized_r": 0.187,
       "initial_sl": 0.07632556,
       "initial_risk_amount": 100.0,
       "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:07+00:00"
-    },
-    "AAVE/USDT:USDT": {
-      "symbol": "AAVE/USDT:USDT",
-      "side": "BUY",
-      "entry": 90.26,
-      "tp": 95.88650000000001,
-      "sl": 87.38650000000001,
-      "risk_amount": 100.0,
-      "size": 34.800765616843655,
-      "param_key": [
-        1.8,
-        1.618,
-        0.382
-      ],
-      "open_time": "2026-12-13T00:46:51+00:00",
-      "leverage": 10000.0,
-      "notional": 3141.1171045763085,
-      "margin": 0.31411171045763087,
-      "last_funding_time": "2026-12-13T00:46:51+00:00",
-      "funding_paid": 0.0,
-      "last_price": 92.65,
-      "unrealized_pnl": 83.1738,
-      "unrealized_r": 0.832,
-      "initial_sl": 87.38650000000001,
-      "initial_risk_amount": 100.0,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:56+00:00"
+      "last_check_time": "2026-12-13T05:32:17+00:00"
     },
     "AKE/USDT:USDT": {
       "symbol": "AKE/USDT:USDT",
@@ -22314,15 +22330,15 @@
       "margin": 0.1406516019192071,
       "last_funding_time": "2026-12-13T01:47:10+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.0005677,
-      "unrealized_pnl": -33.6152,
-      "unrealized_r": -0.336,
+      "last_price": 0.0005718,
+      "unrealized_pnl": -23.6999,
+      "unrealized_r": -0.237,
       "initial_sl": 0.0005402495999999999,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:00+00:00"
+      "last_check_time": "2026-12-13T05:32:10+00:00"
     },
     "ALLO/USDT:USDT": {
       "symbol": "ALLO/USDT:USDT",
@@ -22343,15 +22359,15 @@
       "margin": 0.3261006421286771,
       "last_funding_time": "2026-12-13T02:17:06+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.13738,
-      "unrealized_pnl": -57.8242,
-      "unrealized_r": -0.578,
+      "last_price": 0.1383,
+      "unrealized_pnl": -36.3733,
+      "unrealized_r": -0.364,
       "initial_sl": 0.13557114,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:58+00:00"
+      "last_check_time": "2026-12-13T05:32:08+00:00"
     },
     "INIT/USDT:USDT": {
       "symbol": "INIT/USDT:USDT",
@@ -22372,15 +22388,15 @@
       "margin": 0.3599315460300504,
       "last_funding_time": "2026-12-13T02:32:34+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.15511,
-      "unrealized_pnl": 97.7233,
-      "unrealized_r": 0.977,
+      "last_price": 0.1522,
+      "unrealized_pnl": 28.3636,
+      "unrealized_r": 0.284,
       "initial_sl": 0.14681448,
       "initial_risk_amount": 100.0,
       "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:06+00:00"
+      "last_check_time": "2026-12-13T05:32:16+00:00"
     },
     "GIGGLE/USDT:USDT": {
       "symbol": "GIGGLE/USDT:USDT",
@@ -22409,7 +22425,7 @@
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:56+00:00"
+      "last_check_time": "2026-12-13T05:32:07+00:00"
     },
     "STRK/USDT:USDT": {
       "symbol": "STRK/USDT:USDT",
@@ -22430,15 +22446,15 @@
       "margin": 0.16757828273558192,
       "last_funding_time": "2026-12-13T03:17:00+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.03691,
-      "unrealized_pnl": -17.8958,
-      "unrealized_r": -0.179,
+      "last_price": 0.03714,
+      "unrealized_pnl": -28.4498,
+      "unrealized_r": -0.284,
       "initial_sl": 0.03869928,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:50+00:00"
+      "last_check_time": "2026-12-13T05:32:00+00:00"
     },
     "ALGO/USDT:USDT": {
       "symbol": "ALGO/USDT:USDT",
@@ -22459,22 +22475,22 @@
       "margin": 0.6720083277131061,
       "last_funding_time": "2026-12-13T03:32:18+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.0924,
-      "unrealized_pnl": -53.5144,
-      "unrealized_r": -0.535,
+      "last_price": 0.09227,
+      "unrealized_pnl": -43.9844,
+      "unrealized_r": -0.44,
       "initial_sl": 0.09303412,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:04+00:00"
+      "last_check_time": "2026-12-13T05:32:14+00:00"
     },
     "ENA/USDT:USDT": {
       "symbol": "ENA/USDT:USDT",
       "side": "BUY",
       "entry": 0.09788,
       "tp": 0.10083173999999998,
-      "sl": 0.09597174,
+      "sl": 0.09788,
       "risk_amount": 100.0,
       "size": 52403.76049385318,
       "param_key": [
@@ -22488,15 +22504,15 @@
       "margin": 0.512928007713835,
       "last_funding_time": "2026-12-13T04:17:00+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.09931,
-      "unrealized_pnl": 74.9374,
-      "unrealized_r": 0.749,
+      "last_price": 0.09984,
+      "unrealized_pnl": 102.7114,
+      "unrealized_r": 1.027,
       "initial_sl": 0.09597174,
       "initial_risk_amount": 100.0,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:16:51+00:00"
+      "last_check_time": "2026-12-13T05:32:01+00:00"
     },
     "CASHCAT/USDT:USDT": {
       "symbol": "CASHCAT/USDT:USDT",
@@ -22517,15 +22533,15 @@
       "margin": 0.2670253502011529,
       "last_funding_time": "2026-12-13T05:02:50+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.05512,
-      "unrealized_pnl": 1.4541,
-      "unrealized_r": 0.015,
+      "last_price": 0.05569,
+      "unrealized_pnl": 29.0824,
+      "unrealized_r": 0.291,
       "initial_sl": 0.053026899999999995,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:02+00:00"
+      "last_check_time": "2026-12-13T05:32:12+00:00"
     },
     "TAO/USDT:USDT": {
       "symbol": "TAO/USDT:USDT",
@@ -22546,15 +22562,15 @@
       "margin": 0.39069762610813463,
       "last_funding_time": "2026-12-13T05:02:51+00:00",
       "funding_paid": 0.0,
-      "last_price": 150.52,
-      "unrealized_pnl": 1.558,
-      "unrealized_r": 0.016,
+      "last_price": 150.85,
+      "unrealized_pnl": 10.1271,
+      "unrealized_r": 0.101,
       "initial_sl": 146.60894,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-13T05:17:03+00:00"
+      "last_check_time": "2026-12-13T05:32:13+00:00"
     },
     "DOOD/USDT:USDT": {
       "symbol": "DOOD/USDT:USDT",
@@ -22575,15 +22591,15 @@
       "margin": 0.5124005615348635,
       "last_funding_time": "2026-12-13T05:16:54+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.001095,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
+      "last_price": 0.001108,
+      "unrealized_pnl": 60.8329,
+      "unrealized_r": 0.608,
       "initial_sl": 0.0010736300000000001,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "last_check_time": "2026-12-13T05:32:05+00:00"
     }
   }
 }
