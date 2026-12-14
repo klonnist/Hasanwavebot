@@ -1,5 +1,5 @@
 {
-  "balance": 21098.261836592963,
+  "balance": 21122.255115031465,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -82000,37 +82000,52 @@
       "open_time": "2026-12-14T01:46:13+00:00",
       "close_time": "2026-12-14T02:16:14+00:00",
       "balance_after": 21098.2618
-    }
-  ],
-  "open_positions": {
-    "NEAR/USDT:USDT": {
+    },
+    {
       "symbol": "NEAR/USDT:USDT",
       "side": "BUY",
+      "result": "PARTIAL_TP",
       "entry": 2.509,
+      "exit": 2.5210398271204406,
       "tp": 2.5422191939115297,
-      "sl": 2.5009734485863726,
-      "risk_amount": 15.995518959002178,
-      "size": 1992.8258270227184,
+      "initial_sl": 2.5009734485863726,
+      "pnl": 11.9966,
+      "r_multiple": 1.5,
       "param_key": [
         2.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-14T02:16:15+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-14T02:16:15+00:00",
       "funding_paid": 0.0,
-      "last_price": 2.509,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
+      "open_time": "2026-12-14T02:16:15+00:00",
+      "close_time": "2026-12-14T02:31:22+00:00",
+      "balance_after": 21110.2585
+    },
+    {
+      "symbol": "NEAR/USDT:USDT",
+      "side": "BUY",
+      "entry": 2.509,
+      "exit": 2.5210398271204406,
+      "tp": 2.5422191939115297,
       "initial_sl": 2.5009734485863726,
-      "initial_risk_amount": 15.995518959002178,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "result": "SL",
+      "pnl": 23.9933,
+      "final_leg_pnl": 11.9966,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-14T02:16:15+00:00",
+      "close_time": "2026-12-14T02:31:22+00:00",
+      "balance_after": 21122.2551
     }
-  }
+  ],
+  "open_positions": {}
 }
