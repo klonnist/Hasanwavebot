@@ -1,5 +1,5 @@
 {
-  "balance": 13838.478523199114,
+  "balance": 13911.41491895883,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -849,6 +849,30 @@
       "open_time": "2026-12-13T15:15:55+00:00",
       "close_time": "2026-12-14T18:01:22+00:00",
       "balance_after": 13838.5216
+    },
+    {
+      "symbol": "AVAX/USDT:USDT",
+      "side": "SELL",
+      "entry": 5.66,
+      "exit": 5.494872000000001,
+      "tp": 5.494872000000001,
+      "initial_sl": 5.886872,
+      "result": "TP",
+      "pnl": 72.9364,
+      "final_leg_pnl": 72.9364,
+      "partial_taken": false,
+      "notional": 2500.0,
+      "r_multiple": 0.728,
+      "param_key": [
+        1.2,
+        1.618,
+        0.382
+      ],
+      "leverage": 5.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-14T18:01:22+00:00",
+      "close_time": "2026-12-14T22:46:07+00:00",
+      "balance_after": 13911.4149
     }
   ],
   "open_positions": {
@@ -871,44 +895,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-14T21:45:57+00:00",
       "funding_paid": 0.41862998548499986,
-      "last_price": 1421.24,
-      "unrealized_pnl": -237.7237,
-      "unrealized_r": -0.243,
+      "last_price": 1385.21,
+      "unrealized_pnl": -168.3194,
+      "unrealized_r": -0.172,
       "initial_sl": 1804.8301800000002,
       "initial_risk_amount": 976.6305679480369,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-14T22:31:12+00:00"
-    },
-    "AVAX/USDT:USDT": {
-      "symbol": "AVAX/USDT:USDT",
-      "side": "SELL",
-      "entry": 5.66,
-      "tp": 5.494872000000001,
-      "sl": 5.886872,
-      "risk_amount": 100.2084805653711,
-      "size": 441.69611307420496,
-      "param_key": [
-        1.2,
-        1.618,
-        0.382
-      ],
-      "open_time": "2026-12-14T18:01:22+00:00",
-      "leverage": 5.0,
-      "notional": 2500.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-14T18:01:22+00:00",
-      "funding_paid": 0.0,
-      "last_price": 5.606,
-      "unrealized_pnl": 23.8516,
-      "unrealized_r": 0.238,
-      "initial_sl": 5.886872,
-      "initial_risk_amount": 100.2084805653711,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-14T22:31:14+00:00"
+      "last_check_time": "2026-12-14T22:46:06+00:00"
     }
   }
 }
