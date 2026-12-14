@@ -1,5 +1,5 @@
 {
-  "balance": 10048.395274615592,
+  "balance": 10210.197642570929,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -4634,37 +4634,52 @@
       "open_time": "2026-12-14T17:15:50+00:00",
       "close_time": "2026-12-14T22:46:01+00:00",
       "balance_after": 10048.3953
-    }
-  ],
-  "open_positions": {
-    "BTC/USDT:USDT": {
+    },
+    {
       "symbol": "BTC/USDT:USDT",
       "side": "SELL",
+      "result": "PARTIAL_TP",
       "entry": 46787.2,
+      "exit": 45422.6881,
       "tp": 45123.600000000006,
-      "sl": 46787.2,
-      "risk_amount": 97.21404572190669,
-      "size": 0.10686683537377745,
+      "initial_sl": 47696.874599999996,
+      "pnl": 72.9105,
+      "r_multiple": 1.5,
       "param_key": [
         2.5,
         2.0,
         0.382
       ],
-      "open_time": "2026-12-14T19:45:59+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-14T19:45:59+00:00",
       "funding_paid": 0.0,
-      "last_price": 45590.1,
-      "unrealized_pnl": 127.9303,
-      "unrealized_r": 1.316,
+      "open_time": "2026-12-14T19:45:59+00:00",
+      "close_time": "2026-12-14T23:01:27+00:00",
+      "balance_after": 10121.3058
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "entry": 46787.2,
+      "exit": 45123.600000000006,
+      "tp": 45123.600000000006,
       "initial_sl": 47696.874599999996,
-      "initial_risk_amount": 97.21404572190669,
-      "breakeven_done": true,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-14T22:46:00+00:00"
+      "result": "TP",
+      "pnl": 161.8024,
+      "final_leg_pnl": 88.8918,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.664,
+      "param_key": [
+        2.5,
+        2.0,
+        0.382
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-14T19:45:59+00:00",
+      "close_time": "2026-12-14T23:01:27+00:00",
+      "balance_after": 10210.1976
     }
-  }
+  ],
+  "open_positions": {}
 }
