@@ -1,5 +1,5 @@
 {
-  "balance": 9872.814965945247,
+  "balance": 9772.814965945247,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -98,6 +98,31 @@
       "close_time": "2026-12-15T04:32:57+00:00",
       "balance_after": 9872.4398,
       "signal_id": "BNB/USDT:USDT|1797062400000"
+    },
+    {
+      "symbol": "LTC/USDT:USDT",
+      "side": "SELL",
+      "entry": 39.29,
+      "exit": 41.256157632329035,
+      "tp": 33.39152710301289,
+      "initial_sl": 41.256157632329035,
+      "result": "SL",
+      "pnl": -100.0,
+      "final_leg_pnl": -100.0,
+      "partial_taken": false,
+      "notional": 1998.31,
+      "r_multiple": -1.0,
+      "param_key": [
+        3.0,
+        1.5,
+        0.5
+      ],
+      "leverage": 100.0,
+      "funding_paid": -0.3586,
+      "open_time": "2026-12-14T08:03:10+00:00",
+      "close_time": "2026-12-16T02:03:53+00:00",
+      "balance_after": 9772.815,
+      "signal_id": "LTC/USDT:USDT|1797220800000"
     }
   ],
   "open_positions": {
@@ -120,46 +145,16 @@
       "margin": 11.424529404152436,
       "last_funding_time": "2026-12-15T20:03:05+00:00",
       "funding_paid": 1.096150373242601,
-      "last_price": 85.77,
-      "unrealized_pnl": 44.423,
-      "unrealized_r": 0.444,
+      "last_price": 86.2,
+      "unrealized_pnl": 38.9182,
+      "unrealized_r": 0.389,
       "initial_sl": 97.05126266501307,
       "initial_risk_amount": 100.0,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-16T01:48:19+00:00",
+      "last_check_time": "2026-12-16T02:03:54+00:00",
       "signal_id": "AAVE/USDT:USDT|1796976000000"
-    },
-    "LTC/USDT:USDT": {
-      "symbol": "LTC/USDT:USDT",
-      "side": "SELL",
-      "entry": 39.29,
-      "tp": 33.39152710301289,
-      "sl": 41.256157632329035,
-      "risk_amount": 100.0,
-      "size": 50.86062193372755,
-      "param_key": [
-        3.0,
-        1.5,
-        0.5
-      ],
-      "open_time": "2026-12-14T08:03:10+00:00",
-      "leverage": 100.0,
-      "notional": 1998.3138357761554,
-      "margin": 19.983138357761554,
-      "last_funding_time": "2026-12-16T00:03:10+00:00",
-      "funding_paid": -0.3585581535509745,
-      "last_price": 40.9,
-      "unrealized_pnl": -81.8856,
-      "unrealized_r": -0.819,
-      "initial_sl": 41.256157632329035,
-      "initial_risk_amount": 100.0,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-16T01:48:17+00:00",
-      "signal_id": "LTC/USDT:USDT|1797220800000"
     }
   }
 }
