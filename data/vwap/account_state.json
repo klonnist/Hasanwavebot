@@ -87709,66 +87709,114 @@
       "open_time": "2026-12-16T19:01:49+00:00",
       "close_time": "2026-12-16T22:46:16+00:00",
       "balance_after": 20776.9433
-    }
-  ],
-  "open_positions": {
-    "BTC/USDT:USDT": {
+    },
+    {
       "symbol": "BTC/USDT:USDT",
       "side": "BUY",
       "entry": 43850.8,
+      "exit": 43850.8,
       "tp": 45098.69001643301,
-      "sl": 43850.8,
-      "risk_amount": 42.213438821795116,
-      "size": 0.1140230052815456,
+      "initial_sl": 43480.58138738265,
+      "result": "SL",
+      "pnl": 0.0,
+      "final_leg_pnl": 0.0,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": 0.0,
       "param_key": [
         1.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-16T20:31:30+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-16T20:31:30+00:00",
       "funding_paid": 0.0,
-      "last_price": 44071.2,
-      "unrealized_pnl": 25.1307,
-      "unrealized_r": 0.595,
-      "initial_sl": 43480.58138738265,
-      "initial_risk_amount": 42.213438821795116,
-      "breakeven_done": true,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-16T22:46:14+00:00"
+      "open_time": "2026-12-16T20:31:30+00:00",
+      "close_time": "2026-12-16T23:00:35+00:00",
+      "balance_after": 20776.9433
     },
-    "ETHFI/USDT:USDT": {
+    {
       "symbol": "ETHFI/USDT:USDT",
       "side": "SELL",
       "entry": 0.3581,
+      "exit": 0.3581,
       "tp": 0.3452235139384505,
-      "sl": 0.3581,
-      "risk_amount": 69.45160105923836,
-      "size": 13962.580284836638,
+      "initial_sl": 0.3630741236678626,
+      "result": "SL",
+      "pnl": 0.0,
+      "final_leg_pnl": 0.0,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": 0.0,
       "param_key": [
         2.5,
         1.0,
         0.5
       ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
       "open_time": "2026-12-16T20:31:35+00:00",
+      "close_time": "2026-12-16T23:00:38+00:00",
+      "balance_after": 20776.9433
+    }
+  ],
+  "open_positions": {
+    "ETH/USDT:USDT": {
+      "symbol": "ETH/USDT:USDT",
+      "side": "BUY",
+      "entry": 1355.45,
+      "tp": 1393.6819002223012,
+      "sl": 1347.48746703777,
+      "risk_amount": 29.372285817366716,
+      "size": 3.6888118337083626,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "open_time": "2026-12-16T23:00:35+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-16T20:31:35+00:00",
+      "last_funding_time": "2026-12-16T23:00:35+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.3561,
-      "unrealized_pnl": 27.9252,
-      "unrealized_r": 0.402,
-      "initial_sl": 0.3630741236678626,
-      "initial_risk_amount": 69.45160105923836,
-      "breakeven_done": true,
+      "last_price": 1355.45,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 1347.48746703777,
+      "initial_risk_amount": 29.372285817366716,
+      "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-16T22:46:18+00:00"
+      "last_check_time": ""
+    },
+    "NEAR/USDT:USDT": {
+      "symbol": "NEAR/USDT:USDT",
+      "side": "BUY",
+      "entry": 2.242,
+      "tp": 2.301667471967697,
+      "sl": 2.207916474725444,
+      "risk_amount": 76.01143013950971,
+      "size": 2230.151650312221,
+      "param_key": [
+        2.0,
+        0.75,
+        0.5
+      ],
+      "open_time": "2026-12-16T23:00:39+00:00",
+      "leverage": 10.0,
+      "notional": 5000.0,
+      "margin": 500.0,
+      "last_funding_time": "2026-12-16T23:00:39+00:00",
+      "funding_paid": 0.0,
+      "last_price": 2.242,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 2.207916474725444,
+      "initial_risk_amount": 76.01143013950971,
+      "breakeven_done": false,
+      "partial_tp_done": false,
+      "partial_pnl_realized": 0.0,
+      "last_check_time": ""
     }
   }
 }
