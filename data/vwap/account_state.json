@@ -1,5 +1,5 @@
 {
-  "balance": 20841.49976211453,
+  "balance": 20743.770445777976,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -88642,95 +88642,79 @@
       "open_time": "2026-12-17T08:46:08+00:00",
       "close_time": "2026-12-17T09:01:38+00:00",
       "balance_after": 20841.4998
-    }
-  ],
-  "open_positions": {
-    "ADA/USDT:USDT": {
+    },
+    {
       "symbol": "ADA/USDT:USDT",
       "side": "SELL",
       "entry": 0.1247,
+      "exit": 0.12615831625724752,
       "tp": 0.12254730462636187,
-      "sl": 0.12615831625724752,
-      "risk_amount": 58.472985454992624,
-      "size": 40096.230954290295,
+      "initial_sl": 0.12615831625724752,
+      "result": "SL",
+      "pnl": -58.473,
+      "final_leg_pnl": -58.473,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.5,
         0.5,
         0.5
       ],
-      "open_time": "2026-12-17T08:01:57+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-17T08:01:57+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.1256,
-      "unrealized_pnl": -36.0866,
-      "unrealized_r": -0.617,
-      "initial_sl": 0.12615831625724752,
-      "initial_risk_amount": 58.472985454992624,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-17T09:16:23+00:00"
+      "open_time": "2026-12-17T08:01:57+00:00",
+      "close_time": "2026-12-17T09:31:29+00:00",
+      "balance_after": 20783.0268
     },
-    "AVAX/USDT:USDT": {
+    {
       "symbol": "AVAX/USDT:USDT",
       "side": "SELL",
       "entry": 5.869,
+      "exit": 5.901909755751008,
       "tp": 5.6680983688366355,
-      "sl": 5.901909755751008,
-      "risk_amount": 28.03693623360753,
-      "size": 851.9338899301415,
+      "initial_sl": 5.901909755751008,
+      "result": "SL",
+      "pnl": -28.0369,
+      "final_leg_pnl": -28.0369,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.5,
         0.75,
         0.5
       ],
-      "open_time": "2026-12-17T09:01:40+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-17T09:01:40+00:00",
       "funding_paid": 0.0,
-      "last_price": 5.882,
-      "unrealized_pnl": -11.0751,
-      "unrealized_r": -0.395,
-      "initial_sl": 5.901909755751008,
-      "initial_risk_amount": 28.03693623360753,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-17T09:16:25+00:00"
+      "open_time": "2026-12-17T09:01:40+00:00",
+      "close_time": "2026-12-17T09:31:30+00:00",
+      "balance_after": 20754.9898
     },
-    "ETHFI/USDT:USDT": {
+    {
       "symbol": "ETHFI/USDT:USDT",
       "side": "SELL",
       "entry": 0.3641,
+      "exit": 0.3649169963182641,
       "tp": 0.35024708816799754,
-      "sl": 0.3649169963182641,
-      "risk_amount": 11.219394647955179,
-      "size": 13732.491073880803,
+      "initial_sl": 0.3649169963182641,
+      "result": "SL",
+      "pnl": -11.2194,
+      "final_leg_pnl": -11.2194,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         0.75,
         0.5
       ],
-      "open_time": "2026-12-17T09:16:25+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-17T09:16:25+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.3641,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 0.3649169963182641,
-      "initial_risk_amount": 11.219394647955179,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "open_time": "2026-12-17T09:16:25+00:00",
+      "close_time": "2026-12-17T09:31:31+00:00",
+      "balance_after": 20743.7704
     }
-  }
+  ],
+  "open_positions": {}
 }
