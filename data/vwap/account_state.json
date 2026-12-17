@@ -1,5 +1,5 @@
 {
-  "balance": 20652.609460744607,
+  "balance": 20674.145224870932,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -89743,6 +89743,51 @@
       "open_time": "2026-12-17T18:31:23+00:00",
       "close_time": "2026-12-17T22:46:16+00:00",
       "balance_after": 20652.6095
+    },
+    {
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "result": "PARTIAL_TP",
+      "entry": 1474.92,
+      "exit": 1468.5672941549599,
+      "tp": 1395.8141125289599,
+      "initial_sl": 1479.1551372300269,
+      "pnl": 10.7679,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-17T22:46:16+00:00",
+      "close_time": "2026-12-17T23:01:47+00:00",
+      "balance_after": 20663.3773
+    },
+    {
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "entry": 1474.92,
+      "exit": 1468.5672941549599,
+      "tp": 1395.8141125289599,
+      "initial_sl": 1479.1551372300269,
+      "result": "SL",
+      "pnl": 21.5358,
+      "final_leg_pnl": 10.7679,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-17T22:46:16+00:00",
+      "close_time": "2026-12-17T23:01:48+00:00",
+      "balance_after": 20674.1452
     }
   ],
   "open_positions": {
@@ -89765,15 +89810,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-17T22:31:39+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.04673,
-      "unrealized_pnl": -13.9485,
-      "unrealized_r": -0.639,
+      "last_price": 0.04659,
+      "unrealized_pnl": 1.073,
+      "unrealized_r": 0.049,
       "initial_sl": 0.0468033945193388,
       "initial_risk_amount": 21.823446280986776,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-17T22:46:22+00:00"
+      "last_check_time": "2026-12-17T23:01:50+00:00"
     },
     "AVAX/USDT:USDT": {
       "symbol": "AVAX/USDT:USDT",
@@ -89794,40 +89839,40 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-17T22:31:39+00:00",
       "funding_paid": 0.0,
-      "last_price": 5.998,
-      "unrealized_pnl": -15.8889,
-      "unrealized_r": -0.663,
+      "last_price": 5.98,
+      "unrealized_pnl": -0.8363,
+      "unrealized_r": -0.035,
       "initial_sl": 6.007645841345946,
       "initial_risk_amount": 23.955378278931118,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-17T22:46:27+00:00"
+      "last_check_time": "2026-12-17T23:01:53+00:00"
     },
-    "ETH/USDT:USDT": {
-      "symbol": "ETH/USDT:USDT",
+    "SOL/USDT:USDT": {
+      "symbol": "SOL/USDT:USDT",
       "side": "SELL",
-      "entry": 1474.92,
-      "tp": 1395.8141125289599,
-      "sl": 1479.1551372300269,
-      "risk_amount": 14.357176084217429,
-      "size": 3.3900143736609443,
+      "entry": 57.22,
+      "tp": 56.01987634071553,
+      "sl": 57.57389833142224,
+      "risk_amount": 30.924356118686077,
+      "size": 87.38203425375742,
       "param_key": [
-        1.5,
-        1.0,
+        2.5,
+        0.75,
         0.5
       ],
-      "open_time": "2026-12-17T22:46:16+00:00",
+      "open_time": "2026-12-17T23:01:48+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-17T22:46:16+00:00",
+      "last_funding_time": "2026-12-17T23:01:48+00:00",
       "funding_paid": 0.0,
-      "last_price": 1474.92,
+      "last_price": 57.22,
       "unrealized_pnl": 0.0,
       "unrealized_r": 0.0,
-      "initial_sl": 1479.1551372300269,
-      "initial_risk_amount": 14.357176084217429,
+      "initial_sl": 57.57389833142224,
+      "initial_risk_amount": 30.924356118686077,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
