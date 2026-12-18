@@ -1,5 +1,5 @@
 {
-  "balance": 20952.48329853922,
+  "balance": 20866.96908545679,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -90058,66 +90058,85 @@
       "open_time": "2026-12-17T23:31:27+00:00",
       "close_time": "2026-12-18T00:01:48+00:00",
       "balance_after": 20952.4833
-    }
-  ],
-  "open_positions": {
-    "ETH/USDT:USDT": {
+    },
+    {
       "symbol": "ETH/USDT:USDT",
       "side": "SELL",
       "entry": 1436.13,
+      "exit": 1449.552974521397,
       "tp": 1396.847209469252,
-      "sl": 1449.552974521397,
-      "risk_amount": 46.73314575072166,
-      "size": 3.4815789656925205,
+      "initial_sl": 1449.552974521397,
+      "result": "SL",
+      "pnl": -46.7331,
+      "final_leg_pnl": -46.7331,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-17T23:57:31+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-17T23:57:31+00:00",
       "funding_paid": 0.0,
-      "last_price": 1441.28,
-      "unrealized_pnl": -17.9301,
-      "unrealized_r": -0.384,
-      "initial_sl": 1449.552974521397,
-      "initial_risk_amount": 46.73314575072166,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-18T00:01:45+00:00"
+      "open_time": "2026-12-17T23:57:31+00:00",
+      "close_time": "2026-12-18T00:16:10+00:00",
+      "balance_after": 20905.7502
     },
-    "XRP/USDT:USDT": {
+    {
       "symbol": "XRP/USDT:USDT",
       "side": "SELL",
       "entry": 0.7613,
+      "exit": 0.7672048053119261,
       "tp": 0.7484532144423286,
-      "sl": 0.7672048053119261,
-      "risk_amount": 38.78106733171,
-      "size": 6567.713122290818,
+      "initial_sl": 0.7672048053119261,
+      "result": "SL",
+      "pnl": -38.7811,
+      "final_leg_pnl": -38.7811,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         1.5,
         1.0,
         0.5
       ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
       "open_time": "2026-12-17T23:57:32+00:00",
+      "close_time": "2026-12-18T00:16:11+00:00",
+      "balance_after": 20866.9691
+    }
+  ],
+  "open_positions": {
+    "ETHFI/USDT:USDT": {
+      "symbol": "ETHFI/USDT:USDT",
+      "side": "SELL",
+      "entry": 0.3716,
+      "tp": 0.35114132094065265,
+      "sl": 0.3771279041108317,
+      "risk_amount": 74.37976467749873,
+      "size": 13455.328310010766,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "open_time": "2026-12-18T00:16:12+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-17T23:57:32+00:00",
+      "last_funding_time": "2026-12-18T00:16:12+00:00",
       "funding_paid": 0.0,
-      "last_price": 0.7627,
-      "unrealized_pnl": -9.1948,
-      "unrealized_r": -0.237,
-      "initial_sl": 0.7672048053119261,
-      "initial_risk_amount": 38.78106733171,
+      "last_price": 0.3716,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 0.3771279041108317,
+      "initial_risk_amount": 74.37976467749873,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-18T00:01:46+00:00"
+      "last_check_time": ""
     }
   }
 }
