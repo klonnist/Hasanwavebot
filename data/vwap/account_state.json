@@ -1,5 +1,5 @@
 {
-  "balance": 20516.598798288163,
+  "balance": 20557.674041688704,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -92626,6 +92626,51 @@
       "open_time": "2026-12-20T01:31:38+00:00",
       "close_time": "2026-12-20T01:46:19+00:00",
       "balance_after": 20515.9545
+    },
+    {
+      "symbol": "AVAX/USDT:USDT",
+      "side": "SELL",
+      "result": "PARTIAL_TP",
+      "entry": 6.07,
+      "exit": 6.020134654511745,
+      "tp": 5.977321486740893,
+      "initial_sl": 6.103243563658837,
+      "pnl": 20.5376,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-20T01:46:19+00:00",
+      "close_time": "2026-12-20T03:01:43+00:00",
+      "balance_after": 20537.1364
+    },
+    {
+      "symbol": "AVAX/USDT:USDT",
+      "side": "SELL",
+      "entry": 6.07,
+      "exit": 6.020134654511745,
+      "tp": 5.977321486740893,
+      "initial_sl": 6.103243563658837,
+      "result": "SL",
+      "pnl": 41.0752,
+      "final_leg_pnl": 20.5376,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-20T01:46:19+00:00",
+      "close_time": "2026-12-20T03:01:44+00:00",
+      "balance_after": 20557.674
     }
   ],
   "open_positions": {
@@ -92648,15 +92693,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-20T02:01:43+00:00",
       "funding_paid": -1.088907586625,
-      "last_price": 46660.6,
-      "unrealized_pnl": 30.0155,
-      "unrealized_r": 0.499,
+      "last_price": 46610.9,
+      "unrealized_pnl": 35.3092,
+      "unrealized_r": 0.588,
       "initial_sl": 47506.57077093993,
       "initial_risk_amount": 60.09181155415222,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-20T02:46:18+00:00"
+      "last_check_time": "2026-12-20T03:01:39+00:00"
     },
     "SOL/USDT:USDT": {
       "symbol": "SOL/USDT:USDT",
@@ -92677,44 +92722,44 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-20T02:16:30+00:00",
       "funding_paid": -1.268004483614,
-      "last_price": 59.57,
-      "unrealized_pnl": 20.0635,
-      "unrealized_r": 0.264,
+      "last_price": 59.44,
+      "unrealized_pnl": 30.9313,
+      "unrealized_r": 0.407,
       "initial_sl": 60.71834259792937,
       "initial_risk_amount": 75.93567947913135,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-20T02:46:21+00:00"
+      "last_check_time": "2026-12-20T03:01:42+00:00"
     },
-    "AVAX/USDT:USDT": {
-      "symbol": "AVAX/USDT:USDT",
+    "LINK/USDT:USDT": {
+      "symbol": "LINK/USDT:USDT",
       "side": "SELL",
-      "entry": 6.07,
-      "tp": 5.977321486740893,
-      "sl": 6.07,
-      "risk_amount": 27.38349560035966,
-      "size": 823.7232289950576,
+      "entry": 7.83,
+      "tp": 7.6270154775044485,
+      "sl": 7.849932048769378,
+      "risk_amount": 12.72800049130122,
+      "size": 638.5696040868455,
       "param_key": [
-        2.5,
+        1.5,
         1.0,
         0.5
       ],
-      "open_time": "2026-12-20T01:46:19+00:00",
+      "open_time": "2026-12-20T03:01:44+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-20T01:46:19+00:00",
+      "last_funding_time": "2026-12-20T03:01:44+00:00",
       "funding_paid": 0.0,
-      "last_price": 6.035,
-      "unrealized_pnl": 28.8303,
-      "unrealized_r": 1.053,
-      "initial_sl": 6.103243563658837,
-      "initial_risk_amount": 27.38349560035966,
-      "breakeven_done": true,
+      "last_price": 7.83,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 7.849932048769378,
+      "initial_risk_amount": 12.72800049130122,
+      "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-20T02:46:24+00:00"
+      "last_check_time": ""
     }
   }
 }
