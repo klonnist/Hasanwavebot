@@ -1,5 +1,5 @@
 {
-  "balance": 20842.01299934721,
+  "balance": 20813.367868345053,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -99580,6 +99580,30 @@
       "open_time": "2026-12-23T15:31:38+00:00",
       "close_time": "2026-12-23T16:44:38+00:00",
       "balance_after": 20842.013
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "entry": 46791.9,
+      "exit": 47059.97202106799,
+      "tp": 46160.443306658606,
+      "initial_sl": 47059.97202106799,
+      "result": "SL",
+      "pnl": -28.6451,
+      "final_leg_pnl": -28.6451,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
+      "param_key": [
+        1.5,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-23T16:44:37+00:00",
+      "close_time": "2026-12-23T17:31:37+00:00",
+      "balance_after": 20813.3679
     }
   ],
   "open_positions": {
@@ -99602,44 +99626,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-23T10:46:15+00:00",
       "funding_paid": 0.25,
-      "last_price": 0.3449,
-      "unrealized_pnl": 180.2343,
-      "unrealized_r": 0.811,
+      "last_price": 0.3465,
+      "unrealized_pnl": 204.2655,
+      "unrealized_r": 0.919,
       "initial_sl": 0.31809855687766647,
       "initial_risk_amount": 222.3106506808877,
       "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-23T17:16:34+00:00"
-    },
-    "BTC/USDT:USDT": {
-      "symbol": "BTC/USDT:USDT",
-      "side": "SELL",
-      "entry": 46791.9,
-      "tp": 46160.443306658606,
-      "sl": 47059.97202106799,
-      "risk_amount": 28.64513100215919,
-      "size": 0.1068561011628081,
-      "param_key": [
-        1.5,
-        1.0,
-        0.5
-      ],
-      "open_time": "2026-12-23T16:44:37+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-23T16:44:37+00:00",
-      "funding_paid": 0.0,
-      "last_price": 46832.9,
-      "unrealized_pnl": -4.3811,
-      "unrealized_r": -0.153,
-      "initial_sl": 47059.97202106799,
-      "initial_risk_amount": 28.64513100215919,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-23T17:16:29+00:00"
+      "last_check_time": "2026-12-23T17:31:45+00:00"
     },
     "LINK/USDT:USDT": {
       "symbol": "LINK/USDT:USDT",
@@ -99660,15 +99655,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-23T16:44:39+00:00",
       "funding_paid": 0.0,
-      "last_price": 7.639,
-      "unrealized_pnl": -6.5368,
-      "unrealized_r": -0.266,
+      "last_price": 7.638,
+      "unrealized_pnl": -7.1905,
+      "unrealized_r": -0.293,
       "initial_sl": 7.611399120736888,
       "initial_risk_amount": 24.578951015238854,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-23T17:16:32+00:00"
+      "last_check_time": "2026-12-23T17:31:41+00:00"
     },
     "NEAR/USDT:USDT": {
       "symbol": "NEAR/USDT:USDT",
@@ -99689,15 +99684,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-23T16:44:42+00:00",
       "funding_paid": 0.0,
-      "last_price": 2.157,
-      "unrealized_pnl": -2.317,
-      "unrealized_r": -0.062,
+      "last_price": 2.154,
+      "unrealized_pnl": -9.2678,
+      "unrealized_r": -0.248,
       "initial_sl": 2.141888606001206,
       "initial_risk_amount": 37.3294578285311,
       "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-23T17:16:36+00:00"
+      "last_check_time": "2026-12-23T17:31:48+00:00"
     }
   }
 }
