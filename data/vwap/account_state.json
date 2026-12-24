@@ -100846,37 +100846,61 @@
       "open_time": "2026-12-24T06:16:23+00:00",
       "close_time": "2026-12-24T07:01:51+00:00",
       "balance_after": 21123.0385
-    }
-  ],
-  "open_positions": {
-    "BTC/USDT:USDT": {
+    },
+    {
       "symbol": "BTC/USDT:USDT",
       "side": "SELL",
       "entry": 47750.0,
+      "exit": 47750.0,
       "tp": 46264.00675470329,
-      "sl": 47750.0,
-      "risk_amount": 20.098290907963257,
-      "size": 0.10471204188481675,
+      "initial_sl": 47941.93867817105,
+      "result": "SL",
+      "pnl": 0.0,
+      "final_leg_pnl": 0.0,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": 0.0,
       "param_key": [
         1.5,
         1.0,
         0.5
       ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
       "open_time": "2026-12-24T06:46:15+00:00",
+      "close_time": "2026-12-24T07:16:13+00:00",
+      "balance_after": 21123.0385
+    }
+  ],
+  "open_positions": {
+    "ETH/USDT:USDT": {
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "entry": 1543.23,
+      "tp": 1521.9778212075128,
+      "sl": 1547.9164732075378,
+      "risk_amount": 15.183975193385955,
+      "size": 3.2399577509509276,
+      "param_key": [
+        1.5,
+        0.5,
+        0.5
+      ],
+      "open_time": "2026-12-24T07:16:14+00:00",
       "leverage": 10.0,
       "notional": 5000.0,
       "margin": 500.0,
-      "last_funding_time": "2026-12-24T06:46:15+00:00",
+      "last_funding_time": "2026-12-24T07:16:14+00:00",
       "funding_paid": 0.0,
-      "last_price": 47645.9,
-      "unrealized_pnl": 10.9005,
-      "unrealized_r": 0.542,
-      "initial_sl": 47941.93867817105,
-      "initial_risk_amount": 20.098290907963257,
-      "breakeven_done": true,
+      "last_price": 1543.23,
+      "unrealized_pnl": 0.0,
+      "unrealized_r": 0.0,
+      "initial_sl": 1547.9164732075378,
+      "initial_risk_amount": 15.183975193385955,
+      "breakeven_done": false,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-24T07:01:48+00:00"
+      "last_check_time": ""
     }
   }
 }
