@@ -1,5 +1,5 @@
 {
-  "balance": 21248.641614492946,
+  "balance": 21187.57325098191,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -102283,37 +102283,31 @@
       "open_time": "2026-12-25T05:46:17+00:00",
       "close_time": "2026-12-25T07:31:37+00:00",
       "balance_after": 21248.6416
-    }
-  ],
-  "open_positions": {
-    "AVAX/USDT:USDT": {
+    },
+    {
       "symbol": "AVAX/USDT:USDT",
       "side": "SELL",
       "entry": 5.926,
+      "exit": 5.998378224433282,
       "tp": 5.848293954845257,
-      "sl": 5.998378224433282,
-      "risk_amount": 61.068363511037994,
-      "size": 843.7394532568343,
+      "initial_sl": 5.998378224433282,
+      "result": "SL",
+      "pnl": -61.0684,
+      "final_leg_pnl": -61.0684,
+      "partial_taken": false,
+      "notional": 5000.0,
+      "r_multiple": -1.0,
       "param_key": [
         2.5,
         0.5,
         0.5
       ],
-      "open_time": "2026-12-24T19:01:58+00:00",
       "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-25T03:01:58+00:00",
       "funding_paid": -0.5,
-      "last_price": 5.985,
-      "unrealized_pnl": -49.7806,
-      "unrealized_r": -0.815,
-      "initial_sl": 5.998378224433282,
-      "initial_risk_amount": 61.068363511037994,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": "2026-12-25T07:46:17+00:00"
+      "open_time": "2026-12-24T19:01:58+00:00",
+      "close_time": "2026-12-25T08:01:41+00:00",
+      "balance_after": 21187.5733
     }
-  }
+  ],
+  "open_positions": {}
 }
