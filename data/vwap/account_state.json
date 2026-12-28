@@ -1,5 +1,5 @@
 {
-  "balance": 20646.88624232112,
+  "balance": 20663.647051842938,
   "starting_balance": 10000.0,
   "history": [
     {
@@ -110413,6 +110413,51 @@
       "open_time": "2026-12-28T21:01:39+00:00",
       "close_time": "2026-12-28T21:16:33+00:00",
       "balance_after": 20646.8862
+    },
+    {
+      "symbol": "ADA/USDT:USDT",
+      "side": "BUY",
+      "result": "PARTIAL_TP",
+      "entry": 0.1222,
+      "exit": 0.12260963418471324,
+      "tp": 0.12564449343838685,
+      "initial_sl": 0.12192691054352452,
+      "pnl": 8.3804,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-28T21:16:34+00:00",
+      "close_time": "2026-12-28T21:31:40+00:00",
+      "balance_after": 20655.2666
+    },
+    {
+      "symbol": "ADA/USDT:USDT",
+      "side": "BUY",
+      "entry": 0.1222,
+      "exit": 0.12260963418471324,
+      "tp": 0.12564449343838685,
+      "initial_sl": 0.12192691054352452,
+      "result": "SL",
+      "pnl": 16.7608,
+      "final_leg_pnl": 8.3804,
+      "partial_taken": true,
+      "notional": 5000.0,
+      "r_multiple": 1.5,
+      "param_key": [
+        2.0,
+        1.0,
+        0.5
+      ],
+      "leverage": 10.0,
+      "funding_paid": 0.0,
+      "open_time": "2026-12-28T21:16:34+00:00",
+      "close_time": "2026-12-28T21:31:40+00:00",
+      "balance_after": 20663.6471
     }
   ],
   "open_positions": {
@@ -110421,7 +110466,7 @@
       "side": "BUY",
       "entry": 460.69,
       "tp": 462.67673941650264,
-      "sl": 459.66832750133597,
+      "sl": 460.69,
       "risk_amount": 11.088503100393233,
       "size": 10.85328528945712,
       "param_key": [
@@ -110435,51 +110480,22 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-28T21:16:33+00:00",
       "funding_paid": 0.0,
-      "last_price": 460.69,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
+      "last_price": 460.9,
+      "unrealized_pnl": 2.2792,
+      "unrealized_r": 0.206,
       "initial_sl": 459.66832750133597,
       "initial_risk_amount": 11.088503100393233,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": ""
-    },
-    "ADA/USDT:USDT": {
-      "symbol": "ADA/USDT:USDT",
-      "side": "BUY",
-      "entry": 0.1222,
-      "tp": 0.12564449343838685,
-      "sl": 0.12192691054352452,
-      "risk_amount": 11.173873014545276,
-      "size": 40916.53027823241,
-      "param_key": [
-        2.0,
-        1.0,
-        0.5
-      ],
-      "open_time": "2026-12-28T21:16:34+00:00",
-      "leverage": 10.0,
-      "notional": 5000.0,
-      "margin": 500.0,
-      "last_funding_time": "2026-12-28T21:16:34+00:00",
-      "funding_paid": 0.0,
-      "last_price": 0.1222,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
-      "initial_sl": 0.12192691054352452,
-      "initial_risk_amount": 11.173873014545276,
-      "breakeven_done": false,
-      "partial_tp_done": false,
-      "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "last_check_time": "2026-12-28T21:31:39+00:00"
     },
     "AVAX/USDT:USDT": {
       "symbol": "AVAX/USDT:USDT",
       "side": "BUY",
       "entry": 5.581,
       "tp": 5.648349155228864,
-      "sl": 5.563912984371019,
+      "sl": 5.581,
       "risk_amount": 15.308202498639794,
       "size": 895.8967926894821,
       "param_key": [
@@ -110493,15 +110509,15 @@
       "margin": 500.0,
       "last_funding_time": "2026-12-28T21:16:34+00:00",
       "funding_paid": 0.0,
-      "last_price": 5.581,
-      "unrealized_pnl": 0.0,
-      "unrealized_r": 0.0,
+      "last_price": 5.585,
+      "unrealized_pnl": 3.5836,
+      "unrealized_r": 0.234,
       "initial_sl": 5.563912984371019,
       "initial_risk_amount": 15.308202498639794,
-      "breakeven_done": false,
+      "breakeven_done": true,
       "partial_tp_done": false,
       "partial_pnl_realized": 0.0,
-      "last_check_time": ""
+      "last_check_time": "2026-12-28T21:31:44+00:00"
     }
   }
 }
